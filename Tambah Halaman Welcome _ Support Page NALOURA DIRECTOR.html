@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NALOURA DIRECTOR — AI Affiliate Video Director</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cinzel/Playfair for luxury accent -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0C',
+                        charcoal: '#141418',
+                        charcoalLight: '#1E1E24',
+                        gold: {
+                            100: '#FBF5DF',
+                            300: '#EAD08A',
+                            400: '#DFBE6F',
+                            500: '#D4AF37',
+                            600: '#B59226',
+                            700: '#8F711A',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.15)',
+                        'gold-strong': '0 4px 25px rgba(212, 175, 55, 0.28)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0C;
+            color: #F8FAFC;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Light Mode Adaptive Overrides (Preserves Gold & Black Identity) */
+        html:not(.dark) body {
+            background-color: #F3F4F6;
+            color: #0F172A;
+        }
+        html:not(.dark) header {
+            background-color: rgba(255, 255, 255, 0.94) !important;
+            border-color: rgba(212, 175, 55, 0.45) !important;
+        }
+        html:not(.dark) .bg-charcoal {
+            background-color: #FFFFFF !important;
+        }
+        html:not(.dark) .bg-charcoalLight {
+            background-color: #F1F5F9 !important;
+        }
+        html:not(.dark) .bg-obsidian,
+        html:not(.dark) .bg-obsidian\/90,
+        html:not(.dark) .bg-obsidian\/60,
+        html:not(.dark) .bg-obsidian\/50 {
+            background-color: #F8FAFC !important;
+        }
+        html:not(.dark) .border-zinc-800,
+        html:not(.dark) .border-zinc-800\/90,
+        html:not(.dark) .border-zinc-800\/80,
+        html:not(.dark) .border-zinc-700 {
+            border-color: #CBD5E1 !important;
+        }
+        html:not(.dark) .text-white {
+            color: #0F172A !important;
+        }
+        html:not(.dark) .text-zinc-100,
+        html:not(.dark) .text-zinc-200 {
+            color: #1E293B !important;
+        }
+        html:not(.dark) .text-zinc-300 {
+            color: #334155 !important;
+        }
+        html:not(.dark) .text-zinc-400 {
+            color: #475569 !important;
+        }
+        html:not(.dark) .text-zinc-500 {
+            color: #64748B !important;
+        }
+        html:not(.dark) .text-gold-400,
+        html:not(.dark) .text-gold-300 {
+            color: #9A7414 !important;
+        }
+        html:not(.dark) .text-emerald-400 {
+            color: #059669 !important;
+        }
+        html:not(.dark) .text-red-400 {
+            color: #DC2626 !important;
+        }
+        html:not(.dark) input,
+        html:not(.dark) textarea {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+        html:not(.dark) pre {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+            border-color: #CBD5E1 !important;
+        }
+        html:not(.dark) #output-shopee-hashtags,
+        html:not(.dark) #output-tiktok-hashtags {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+        }
+
+        /* Gold Metallic Gradient Text & Borders */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #B08A22 100%);
+            color: #0A0A0C !important;
+            -webkit-text-fill-color: #0A0A0C !important;
+        }
+
+        .bg-gold-gradient * {
+            color: #0A0A0C !important;
+            -webkit-text-fill-color: #0A0A0C !important;
+        }
+
+        .bg-gold-gradient:hover {
+            background: linear-gradient(135deg, #F0CE6B 0%, #DFBE52 50%, #C29A2B 100%);
+            color: #0A0A0C !important;
+            -webkit-text-fill-color: #0A0A0C !important;
+        }
+
+        .border-gold-subtle {
+            border-color: rgba(212, 175, 55, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A32;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Subtle Loader Animation */
+        @keyframes pulseGold {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.96); }
+        }
+        .animate-pulse-gold {
+            animation: pulseGold 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold-500 selection:text-obsidian pb-24 md:pb-12">
+
+    <!-- ==================== WELCOME / SUPPORT PAGE (OPENING LAYER) ==================== -->
+    <div id="welcome-support-screen" class="fixed inset-0 z-50 bg-[#0A0A0C] text-white overflow-y-auto flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-md mx-auto bg-[#141418] border border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center">
+            <!-- Official NALOURA Logo -->
+            <div class="flex flex-col items-center space-y-3">
+                <div class="h-20 sm:h-24 px-4 py-2 rounded-2xl bg-white border border-[#D4AF37]/70 flex items-center justify-center shadow-lg">
+                    <img src="383493.png" onerror="this.onerror=null; this.src='https://placehold.co/120x120/FFFFFF/B59226?text=N';" alt="NALOURA Logo" class="h-full w-auto object-contain">
+                </div>
+                <div class="space-y-1">
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-widest text-gold-gradient uppercase">
+                        NALOURA
+                    </h1>
+                    <p class="text-xs font-bold tracking-[0.22em] text-[#DFBE6F] uppercase">
+                        AI AFFILIATE DIRECTOR
+                    </p>
+                </div>
+            </div>
+
+            <!-- Welcome Greeting -->
+            <div class="space-y-2 pt-1 border-t border-zinc-800/90">
+                <h2 class="font-display font-bold text-base sm:text-lg text-white tracking-wide">
+                    WELCOME TO NALOURA
+                </h2>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    Terima kasih kerana menggunakan NALOURA Director.
+                </p>
+            </div>
+
+            <!-- Support Section -->
+            <div class="bg-[#0A0A0C] border border-zinc-800/90 rounded-2xl p-4 sm:p-5 space-y-4 text-center">
+                <h3 class="font-display font-bold text-xs sm:text-sm text-[#EAD08A] tracking-wide uppercase">
+                    SOKONGAN ANDA AMAT KAMI HARGAI ❤️
+                </h3>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    Jangan lupa support kami di TikTok dan Shopee. Follow akaun kami, like video dan tinggalkan komen. Setiap sokongan anda amat bermakna buat kami.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <a
+                        href="https://www.tiktok.com/@nalouranoir?_r=1&_t=ZS-9C2tu1wjpJN"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full py-3 px-4 rounded-xl bg-[#1E1E24] hover:bg-zinc-800 border border-[#D4AF37]/50 text-white font-display font-bold text-xs tracking-wider flex items-center justify-center gap-2 transition active:scale-[0.98]"
+                    >
+                        <i class="fa-brands fa-tiktok text-[#DFBE6F] text-sm"></i>
+                        <span>FOLLOW TIKTOK</span>
+                    </a>
+
+                    <a
+                        href="https://my.shp.ee/rnb855h8?fromSource=copy_link&smtt=0.0.9"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full py-3 px-4 rounded-xl bg-[#1E1E24] hover:bg-zinc-800 border border-[#D4AF37]/50 text-white font-display font-bold text-xs tracking-wider flex items-center justify-center gap-2 transition active:scale-[0.98]"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-[#DFBE6F] text-sm"></i>
+                        <span>FOLLOW SHOPEE</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Primary Enter Button -->
+            <button
+                type="button"
+                onclick="enterNalouraDirector()"
+                id="enter-app-btn"
+                class="w-full py-4 px-6 rounded-2xl bg-gold-gradient font-display font-extrabold text-sm sm:text-base tracking-wide shadow-gold-strong active:scale-[0.99] transition flex items-center justify-center gap-2"
+            >
+                <span>MASUK KE NALOURA DIRECTOR →</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold-subtle">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="switchTab('studio')">
+                <div class="h-11 sm:h-12 px-2 py-1 rounded-xl bg-white border border-gold-500/60 flex items-center justify-center shadow-gold-glow shrink-0">
+                    <img src="383493.png" onerror="this.onerror=null; this.src='https://placehold.co/96x96/FFFFFF/B59226?text=N';" alt="NALOURA Logo" class="h-full w-auto object-contain">
+                </div>
+                <div class="px-3 py-1.5 rounded-xl bg-gold-gradient shadow-gold-glow min-w-0">
+                    <h1 class="font-display font-extrabold text-sm sm:text-base tracking-wider text-obsidian leading-none truncate">
+                        NALOURA DIRECTOR
+                    </h1>
+                    <p class="text-[10px] font-semibold text-obsidian/85 tracking-wide mt-0.5 truncate">
+                        Affiliate Review & Video Prompt Engine • <span id="header-active-mode-label">MODE A</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- API Status Pill (Opens Settings Page) -->
+                <button onclick="switchTab('settings')" id="header-api-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal border border-zinc-800 text-xs font-medium text-zinc-300 hover:border-gold-500/50 transition" title="Tetapan API Key">
+                    <span id="api-status-dot" class="w-2 h-2 rounded-full bg-red-500"></span>
+                    <span id="api-status-short">API Belum Diset</span>
+                </button>
+                <!-- Dark / Light Mode Toggle Button -->
+                <button type="button" onclick="toggleThemeMode()" id="theme-toggle-btn" class="p-2.5 rounded-xl bg-charcoal border border-zinc-800 text-zinc-300 hover:text-gold-400 hover:border-gold-500/50 transition flex items-center gap-1.5" title="Tukar Dark Mode / Light Mode">
+                    <i id="theme-toggle-icon" class="fa-solid fa-moon text-gold-400"></i>
+                    <span id="theme-toggle-label" class="text-xs font-semibold hidden lg:inline">Dark</span>
+                </button>
+                <!-- Settings Button -->
+                <button onclick="switchTab('settings')" id="nav-settings-btn" class="p-2.5 rounded-xl bg-charcoal border border-zinc-800 text-zinc-300 hover:text-gold-400 hover:border-gold-500/50 transition flex items-center gap-1.5" title="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span class="text-xs font-semibold hidden md:inline">Settings</span>
+                </button>
+                <!-- History Button -->
+                <button onclick="switchTab('history')" id="nav-history-btn" class="p-2.5 rounded-xl bg-charcoal border border-zinc-800 text-zinc-300 hover:text-gold-400 hover:border-gold-500/50 transition relative" title="Sejarah Prompt">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span id="history-count-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gold-500 text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 space-y-6">
+
+        <!-- TAB SWITCHER (STUDIO vs SEJARAH vs SETTINGS) -->
+        <div class="grid grid-cols-3 gap-2 p-1 bg-charcoal rounded-xl border border-zinc-800/90">
+            <button onclick="switchTab('studio')" id="tab-studio" class="py-2.5 px-3 rounded-lg text-xs md:text-sm font-bold transition flex items-center justify-center gap-2 bg-gold-gradient text-obsidian shadow">
+                <i class="fa-solid fa-clapperboard"></i>
+                <span>Studio</span>
+            </button>
+            <button onclick="switchTab('history')" id="tab-history" class="py-2.5 px-3 rounded-lg text-xs md:text-sm font-semibold transition flex items-center justify-center gap-2 text-zinc-400 hover:text-white">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Sejarah</span>
+            </button>
+            <button onclick="switchTab('settings')" id="tab-settings" class="py-2.5 px-3 rounded-lg text-xs md:text-sm font-semibold transition flex items-center justify-center gap-2 text-zinc-400 hover:text-white">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+        </div>
+
+        <!-- ==================== VIEW 1: STUDIO PENGARAH ==================== -->
+        <div id="view-studio" class="space-y-6">
+
+            <!-- STEP 1: UPLOAD GAMBAR PRODUK (1 - 5 GAMBAR, TANPA SLOT KOSONG) -->
+            <section class="bg-charcoal rounded-2xl border border-zinc-800/90 p-4 md:p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-gold-500">Langkah 1</span>
+                        <h3 class="font-display font-bold text-base md:text-lg text-white">Muat Naik Gambar Rujukan Produk</h3>
+                    </div>
+                    <div class="px-3 py-1 rounded-full bg-obsidian border border-gold-subtle text-xs font-semibold text-gold-400">
+                        <span id="upload-counter">0</span> / 5 Gambar Dimuat Naik
+                    </div>
+                </div>
+
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                    Muat naik <strong class="text-zinc-200">1 hingga 5 gambar sebenar</strong> produk (JPG, JPEG, PNG, WEBP). Gambar ini akan dihantar terus kepada AI untuk mengunci identiti, warna, label, dan perkadaran produk (<span class="text-gold-400">Product Identity & Scale Lock</span>).
+                </p>
+
+                <!-- Hidden Master File Input (Multiple) -->
+                <input type="file" id="multi-image-input" accept="image/jpeg,image/jpg,image/png,image/webp" multiple class="hidden" onchange="handleMultiImageUpload(event)">
+                <!-- Hidden Single Replace File Input -->
+                <input type="file" id="replace-image-input" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" onchange="handleReplaceImage(event)">
+
+                <!-- Uploaded Images Grid (Only displays uploaded images, zero empty slots) -->
+                <div id="image-slots-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 pt-1">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button
+                        type="button"
+                        onclick="triggerMultiUpload()"
+                        id="add-images-btn"
+                        class="w-full sm:w-auto px-4 py-3 rounded-xl bg-gold-gradient text-obsidian text-xs font-extrabold flex items-center justify-center gap-2 shadow-gold-glow active:scale-[0.98] transition"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        <span>ADD NEW IMAGE</span>
+                    </button>
+                    <span class="text-[11px] text-zinc-500">Tip: Muat naik sudut depan, tepi, dan tekstur untuk hasil paling tepat (Maksimum 5 gambar).</span>
+                </div>
+            </section>
+
+            <!-- STEP 2: MAKLUMAT PRODUK -->
+            <section class="bg-charcoal rounded-2xl border border-zinc-800/90 p-4 md:p-6 shadow-xl space-y-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-gold-500">Langkah 2</span>
+                    <h3 class="font-display font-bold text-base md:text-lg text-white">Maklumat Asas Produk</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="product-title" class="block text-xs font-semibold text-zinc-300">
+                            Tajuk Produk <span class="text-gold-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="product-title"
+                            placeholder="Contoh: Serum Vitamin C Pencerah Kulit 30ml"
+                            class="w-full bg-obsidian border border-zinc-700 focus:border-gold-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none transition"
+                        >
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="product-brand" class="block text-xs font-semibold text-zinc-300">
+                            Nama Jenama <span class="text-zinc-500">(Jika ada)</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="product-brand"
+                            placeholder="Contoh: Naloura Beauty"
+                            class="w-full bg-obsidian border border-zinc-700 focus:border-gold-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none transition"
+                        >
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="product-notes" class="block text-xs font-semibold text-zinc-300">
+                        Maklumat Tambahan / Kelebihan Utama <span class="text-zinc-500">(Pilihan)</span>
+                    </label>
+                    <textarea
+                        id="product-notes"
+                        rows="2"
+                        placeholder="Contoh: Tekstur ringan cepat meresap, botol kaca frosted, sesuai untuk kulit kusam..."
+                        class="w-full bg-obsidian border border-zinc-700 focus:border-gold-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none transition"
+                    ></textarea>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="analyzeProductWithAI()"
+                    id="analyze-btn"
+                    class="w-full bg-gold-gradient text-obsidian font-display font-extrabold text-sm md:text-base py-3.5 px-6 rounded-xl shadow-gold-strong active:scale-[0.99] transition flex items-center justify-center gap-2.5"
+                >
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Analisis Gambar & Identiti Produk</span>
+                </button>
+            </section>
+
+            <!-- LOADING STATE FOR ANALYSIS -->
+            <div id="analysis-loader" class="hidden bg-charcoal rounded-2xl border border-gold-500/40 p-8 text-center space-y-3 shadow-gold-glow">
+                <div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500 flex items-center justify-center mx-auto animate-pulse-gold">
+                    <i class="fa-solid fa-eye text-gold-400 text-xl"></i>
+                </div>
+                <h4 class="font-display font-bold text-white text-base">AI Sedang Meneliti Gambar Produk Anda...</h4>
+                <p class="text-xs text-zinc-400 max-w-md mx-auto">
+                    Mengenal pasti bentuk fizikal, warna asal, material, tipografi label, serta mengunci skala produk agar kekal konsisten.
+                </p>
+            </div>
+
+            <!-- STEP 3: HASIL ANALISIS AI & PILIHAN PENGGUNA INTERAKTIF -->
+            <section id="analysis-and-options-section" class="hidden space-y-6">
+
+                <!-- AI Visual Analysis Report Card -->
+                <div class="bg-charcoal rounded-2xl border border-gold-subtle p-4 md:p-6 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-sm md:text-base text-white">Laporan Analisis & Identity Lock</h3>
+                                <p class="text-[11px] text-gold-400">Spesifikasi visual dikunci berdasarkan gambar rujukan</p>
+                            </div>
+                        </div>
+                        <span id="stability-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-950/70 text-emerald-400 border border-emerald-500/30 font-semibold">
+                            Identity Locked
+                        </span>
+                    </div>
+
+                    <!-- Structured Analysis Grid -->
+                    <div id="analysis-details-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+
+                    <!-- Recommended Strategy Banner -->
+                    <div id="ai-recommendation-banner" class="p-3.5 rounded-xl bg-obsidian border border-gold-500/30 text-xs text-zinc-300 space-y-1">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Interactive User Options Card (Master Prompt 1.6 Workflow) -->
+                <div class="bg-charcoal rounded-2xl border border-gold-subtle p-4 md:p-6 shadow-xl space-y-6">
+                    <div class="border-b border-zinc-800 pb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-gold-500">Langkah 3 — Sila Balas Pilihan Anda</span>
+                        <h3 class="font-display font-bold text-base md:text-lg text-white mt-0.5">Konfigurasi Arahan Video Iklan</h3>
+                    </div>
+
+                    <!-- PILIHAN 1: JUMLAH KLIP (1 atau 2) -->
+                    <div class="space-y-2.5">
+                        <label class="block text-xs md:text-sm font-bold text-white">
+                            1. Jumlah Klip Video <span class="text-gold-400 font-normal">(Nisbah 9:16 • 8K • 10 saat/klip)</span>
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="selectClipCount(1)" id="clip-btn-1" class="option-card-clip p-3.5 rounded-xl border-2 border-gold-500 bg-obsidian text-left transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-sm text-white">1 Klip (10 Saat)</span>
+                                    <i class="fa-solid fa-circle-check text-gold-500"></i>
+                                </div>
+                                <p class="text-[11px] text-zinc-400 mt-1">Ringkas, padat & terus kepada USP utama produk.</p>
+                            </button>
+                            <button type="button" onclick="selectClipCount(2)" id="clip-btn-2" class="option-card-clip p-3.5 rounded-xl border border-zinc-800 bg-obsidian/60 hover:border-zinc-600 text-left transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-sm text-white">2 Klip (20 Saat)</span>
+                                    <i class="fa-regular fa-circle text-zinc-600"></i>
+                                </div>
+                                <p class="text-[11px] text-zinc-400 mt-1">Klip 2 bersambung secara visual dengan Klip 1.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PILIHAN 2: JENIS IKLAN (DINAMIK MENGIKUT MODE A ATAU MODE B) -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label id="ad-types-section-label" class="block text-xs md:text-sm font-bold text-white">
+                                2. Jenis Iklan (Pilih Gaya A – H)
+                            </label>
+                            <span id="ad-types-mode-hint" class="text-[11px] text-gold-400">Mode A • Dengan Model Manusia</span>
+                        </div>
+                        <div id="ad-types-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- Rendered dynamically by JS: A-H for Mode A, A-E for Mode B -->
+                        </div>
+                    </div>
+
+                    <!-- PILIHAN 3: CAMERA & PRESENTATION -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs md:text-sm font-bold text-white">
+                                3. Camera & Presentation
+                            </label>
+                            <span class="text-[11px] text-gold-400">Disyorkan AI berdasarkan produk</span>
+                        </div>
+                        <div id="camera-options-grid" class="grid grid-cols-1 gap-2.5">
+                            <!-- Populated dynamically with AI tailored recommendations + safe Static Hero Shot option -->
+                        </div>
+                    </div>
+
+                    <!-- PILIHAN 4: VOICE-OVER (YA / TIDAK + LELAKI / PEREMPUAN) -->
+                    <div class="space-y-3">
+                        <label class="block text-xs md:text-sm font-bold text-white">
+                            4. Voice-Over (Dialog Bahasa Melayu Malaysia)
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="selectVoiceOver(true)" id="vo-btn-yes" class="p-3 rounded-xl border-2 border-gold-500 bg-obsidian text-center font-bold text-xs md:text-sm text-white transition">
+                                <i class="fa-solid fa-microphone-lines text-gold-400 mr-1.5"></i> Ya, Guna Voice-Over
+                            </button>
+                            <button type="button" onclick="selectVoiceOver(false)" id="vo-btn-no" class="p-3 rounded-xl border border-zinc-800 bg-obsidian/60 text-center font-semibold text-xs md:text-sm text-zinc-400 hover:text-white transition">
+                                <i class="fa-solid fa-volume-xmark mr-1.5"></i> Tidak (Visual & Muzik Sahaja)
+                            </button>
+                        </div>
+
+                        <!-- Gender Sub-option -->
+                        <div id="vo-gender-wrapper" class="p-3.5 rounded-xl bg-obsidian border border-zinc-800 space-y-2">
+                            <span class="text-xs text-zinc-400 block">Pilih Suara Voice-Over (Tempo tenang & jelas, tidak terlalu laju):</span>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="selectVoiceGender('Perempuan')" id="gender-btn-female" class="py-2.5 px-3 rounded-lg border border-gold-500 bg-gold-500/15 text-gold-300 font-bold text-xs flex items-center justify-center gap-2 transition">
+                                    <i class="fa-solid fa-venus"></i> Suara Perempuan
+                                </button>
+                                <button type="button" onclick="selectVoiceGender('Lelaki')" id="gender-btn-male" class="py-2.5 px-3 rounded-lg border border-zinc-700 bg-charcoal text-zinc-400 font-semibold text-xs flex items-center justify-center gap-2 transition">
+                                    <i class="fa-solid fa-mars"></i> Suara Lelaki
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RINGKASAN KONSEP SEBELUM PENGESAHAN -->
+                    <div class="p-4 rounded-xl bg-obsidian border border-gold-500/40 space-y-2.5">
+                        <div class="flex items-center gap-2 text-gold-400 font-bold text-xs uppercase tracking-wider">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                            <span>Pengesahan Ringkasan Konsep</span>
+                        </div>
+                        <ul id="concept-summary-list" class="text-xs text-zinc-300 space-y-1.5 list-disc list-inside">
+                            <!-- Updated dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- GENERATE FINAL PROMPT BUTTON -->
+                    <button
+                        type="button"
+                        onclick="generateFinalPrompts()"
+                        id="generate-prompt-btn"
+                        class="w-full bg-gold-gradient text-obsidian font-display font-extrabold text-sm md:text-base py-4 px-6 rounded-xl shadow-gold-strong active:scale-[0.99] transition flex items-center justify-center gap-2.5"
+                    >
+                        <i class="fa-solid fa-film"></i>
+                        <span>Sahkan Konsep & Jana Video Prompt</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- LOADING STATE FOR PROMPT GENERATION -->
+            <div id="generation-loader" class="hidden bg-charcoal rounded-2xl border border-gold-500/40 p-8 text-center space-y-3 shadow-gold-glow">
+                <div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500 flex items-center justify-center mx-auto animate-pulse-gold">
+                    <i class="fa-solid fa-clapperboard text-gold-400 text-xl"></i>
+                </div>
+                <h4 class="font-display font-bold text-white text-base">Menyusun Arahan Sinematik Master Prompt 1.6...</h4>
+                <p class="text-xs text-zinc-400 max-w-md mx-auto">
+                    Menjana Video Prompt Bahasa Inggeris 8K (9:16), skrip Voice-Over Bahasa Melayu Malaysia, serta hashtag Shopee & TikTok.
+                </p>
+            </div>
+
+            <!-- STEP 4: HASIL AKHIR (VIDEO PROMPT, SHOPEE HASHTAGS, TIKTOK HASHTAGS) -->
+            <section id="final-output-section" class="hidden space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Selesai Dijana</span>
+                        <h3 class="font-display font-bold text-lg text-white">Hasil Arahan Produksi Video</h3>
+                    </div>
+                    <span class="text-[11px] text-zinc-400 bg-charcoal px-3 py-1 rounded-full border border-zinc-800">
+                        Disimpan ke Sejarah
+                    </span>
+                </div>
+
+                <!-- 1. VIDEO PROMPT OUTPUT -->
+                <div class="bg-charcoal rounded-2xl border border-gold-500/50 p-4 md:p-5 shadow-xl space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-gold-gradient text-obsidian font-bold text-xs flex items-center justify-center">1</span>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-white">Video Prompt (Google Flow / YouTube AI / Dolla AI)</h4>
+                                <p class="text-[11px] text-zinc-400">9:16 • 8K • Identity & Scale Locked • Tanpa Hashtag</p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="copyOutputText('output-video-prompt', 'Video Prompt')"
+                            class="px-3.5 py-2 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-1.5 shadow active:scale-95 transition shrink-0"
+                        >
+                            <i class="fa-regular fa-copy"></i>
+                            <span>COPY</span>
+                        </button>
+                    </div>
+
+                    <pre id="output-video-prompt" class="bg-obsidian border border-zinc-800 rounded-xl p-4 text-xs md:text-sm text-zinc-100 whitespace-pre-wrap font-mono leading-relaxed select-all overflow-x-auto"></pre>
+                </div>
+
+                <!-- 2. SHOPEE HASHTAGS OUTPUT (101 - 149 CHARS) -->
+                <div class="bg-charcoal rounded-2xl border border-zinc-800 p-4 md:p-5 shadow-xl space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-orange-500/20 border border-orange-500/50 text-orange-400 font-bold text-xs flex items-center justify-center">2</span>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-white">Shopee Hashtags</h4>
+                                <p class="text-[11px] text-zinc-400">
+                                    Had 101 – 149 Aksara • Kiraan: <strong id="shopee-char-count" class="text-gold-400">0/149</strong>
+                                </p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="copyOutputText('output-shopee-hashtags', 'Shopee Hashtags')"
+                            class="px-3.5 py-2 rounded-xl bg-charcoalLight hover:bg-zinc-800 border border-gold-500/40 text-gold-400 font-bold text-xs flex items-center gap-1.5 active:scale-95 transition shrink-0"
+                        >
+                            <i class="fa-regular fa-copy"></i>
+                            <span>COPY</span>
+                        </button>
+                    </div>
+
+                    <div id="output-shopee-hashtags" class="bg-obsidian border border-zinc-800 rounded-xl p-3.5 text-xs md:text-sm text-zinc-100 select-all"></div>
+                </div>
+
+                <!-- 3. TIKTOK HASHTAGS OUTPUT (MAX 6 HASHTAGS ONLY) -->
+                <div class="bg-charcoal rounded-2xl border border-zinc-800 p-4 md:p-5 shadow-xl space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-500/50 text-cyan-400 font-bold text-xs flex items-center justify-center">3</span>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-white">TikTok Hashtags</h4>
+                                <p class="text-[11px] text-zinc-400">
+                                    Maksimum 6 Hashtag Sahaja • Kiraan: <strong id="tiktok-tag-count" class="text-gold-400">0/6</strong>
+                                </p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="copyOutputText('output-tiktok-hashtags', 'TikTok Hashtags')"
+                            class="px-3.5 py-2 rounded-xl bg-charcoalLight hover:bg-zinc-800 border border-gold-500/40 text-gold-400 font-bold text-xs flex items-center gap-1.5 active:scale-95 transition shrink-0"
+                        >
+                            <i class="fa-regular fa-copy"></i>
+                            <span>COPY</span>
+                        </button>
+                    </div>
+
+                    <div id="output-tiktok-hashtags" class="bg-obsidian border border-zinc-800 rounded-xl p-3.5 text-xs md:text-sm text-zinc-100 select-all"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 2: SEJARAH PROMPT ==================== -->
+        <div id="view-history" class="hidden space-y-4">
+            <div class="bg-charcoal rounded-2xl border border-zinc-800 p-4 md:p-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-display font-bold text-base md:text-lg text-white">Sejarah Penjanaan Prompt</h3>
+                    <p class="text-xs text-zinc-400">Disimpan secara automatik dalam storan pelayar anda.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onclick="switchTab('studio')"
+                        class="px-3.5 py-2 rounded-xl bg-charcoalLight hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold flex items-center gap-1.5 transition"
+                    >
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Halaman Utama</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="clearAllHistory()"
+                        id="clear-history-btn"
+                        class="px-3.5 py-2 rounded-xl bg-red-950/40 hover:bg-red-900/50 border border-red-500/30 text-red-400 text-xs font-bold flex items-center gap-1.5 transition"
+                    >
+                        <i class="fa-solid fa-trash"></i>
+                        <span>Padam Semua</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="history-list-container" class="space-y-4">
+                <!-- Rendered dynamically from localStorage -->
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 3: SETTINGS (GEMINI API CONFIGURATION) ==================== -->
+        <div id="view-settings" class="hidden space-y-5">
+            <div class="flex items-center justify-between bg-charcoal rounded-2xl border border-zinc-800 p-4 md:p-5">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-gold-500">Tetapan Sistem</span>
+                    <h2 class="font-display font-bold text-base md:text-lg text-white">Settings — Master Prompt & Gemini API</h2>
+                </div>
+                <button
+                    type="button"
+                    onclick="switchTab('studio')"
+                    class="px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs md:text-sm flex items-center gap-2 shadow active:scale-95 transition"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Kembali ke Halaman Utama</span>
+                </button>
+            </div>
+
+            <!-- DUAL MASTER PROMPT MODE A / MODE B SELECTOR -->
+            <section id="master-prompt-mode-section" class="bg-charcoal rounded-2xl border border-gold-subtle p-4 md:p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm md:text-base text-white">Pilihan Master Prompt (Mode A / Mode B)</h3>
+                            <p class="text-xs text-zinc-400">Hanya satu Master Prompt aktif pada satu masa. Pilihan disimpan secara kekal.</p>
+                        </div>
+                    </div>
+                    <span id="settings-active-mode-badge" class="text-xs px-2.5 py-1 rounded-lg bg-obsidian text-gold-400 border border-gold-500/30 font-semibold">Aktif: Mode A</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- MODE A -->
+                    <button
+                        type="button"
+                        onclick="selectMasterPromptMode('A')"
+                        id="mode-card-A"
+                        class="p-4 rounded-xl border-2 border-gold-500 bg-obsidian text-left transition space-y-1.5"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-extrabold text-xs md:text-sm text-gold-400">MODE A – DENGAN MODEL</span>
+                            <i id="mode-icon-A" class="fa-solid fa-circle-check text-gold-500"></i>
+                        </div>
+                        <p class="font-bold text-xs text-white leading-snug">MASTER PROMPT – SHOPEE AFFILIATE VIDEO DIRECTOR 3.1</p>
+                        <p class="text-[11px] text-zinc-400 leading-relaxed">Fokus iklan komersial berkeupayaan tinggi dengan model/influencer atau paparan komersial kreatif.</p>
+                    </button>
+
+                    <!-- MODE B -->
+                    <button
+                        type="button"
+                        onclick="selectMasterPromptMode('B')"
+                        id="mode-card-B"
+                        class="p-4 rounded-xl border border-zinc-800 bg-obsidian/60 hover:border-zinc-600 text-left transition space-y-1.5"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-extrabold text-xs md:text-sm text-zinc-300">MODE B – TANPA MODEL</span>
+                            <i id="mode-icon-B" class="fa-regular fa-circle text-zinc-600"></i>
+                        </div>
+                        <p class="font-bold text-xs text-white leading-snug">MASTER PROMPT – SHOPEE AFFILIATE PRODUCT REVIEW DIRECTOR 1.7</p>
+                        <p class="text-[11px] text-zinc-400 leading-relaxed">Ultimate Edition (Shopee + TikTok Affiliate) — Product showcase, rotating display & hands-on review.</p>
+                    </button>
+                </div>
+            </section>
+
+            <section id="api-config-section" class="bg-charcoal rounded-2xl border border-gold-subtle p-4 md:p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm md:text-base text-white">Konfigurasi Enjin AI</h3>
+                            <p class="text-xs text-zinc-400">Kunci API anda disimpan secara selamat dalam pelayar (localStorage).</p>
+                        </div>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded-lg bg-obsidian text-gold-400 border border-gold-500/30 font-mono">gemini-3.5-flash-lite</span>
+                </div>
+
+                <div id="api-config-body" class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-obsidian border border-zinc-800 text-xs">
+                        <span class="text-zinc-400">Status API Key: <strong id="api-saved-status" class="text-red-400">Tiada API Key disimpan</strong></span>
+                        <span class="text-zinc-500"><i class="fa-solid fa-lock text-gold-500 mr-1"></i> Storan Tempatan Peranti</span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="gemini-api-input" class="block text-xs font-semibold text-zinc-300">
+                            Masukkan Google Gemini API Key
+                        </label>
+                        <div class="relative flex items-center">
+                            <input
+                                type="password"
+                                id="gemini-api-input"
+                                placeholder="Masukkan Google Gemini API Key anda (AIzaSy...)"
+                                autocomplete="off"
+                                spellcheck="false"
+                                class="w-full bg-obsidian border border-zinc-700 focus:border-gold-500 rounded-xl pl-4 pr-12 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none transition font-mono"
+                            >
+                            <button
+                                type="button"
+                                onclick="toggleApiVisibility()"
+                                id="toggle-api-vis-btn"
+                                class="absolute right-3 p-2 text-zinc-400 hover:text-gold-400 transition"
+                                title="Tunjuk / Sembunyi API Key"
+                            >
+                                <i class="fa-solid fa-eye" id="api-eye-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <button
+                            type="button"
+                            onclick="saveApiKey()"
+                            class="bg-gold-gradient text-obsidian font-bold text-xs md:text-sm py-3.5 px-4 rounded-xl shadow-gold-glow active:scale-[0.98] transition flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Save API Key</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="testApiConnection()"
+                            id="test-api-btn"
+                            class="bg-charcoalLight hover:bg-zinc-800 text-gold-400 border border-gold-500/40 font-semibold text-xs md:text-sm py-3.5 px-4 rounded-xl active:scale-[0.98] transition flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-plug-circle-check"></i>
+                            <span>Test Connection</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="clearApiKey()"
+                            class="bg-obsidian hover:bg-red-950/40 text-zinc-400 hover:text-red-400 border border-zinc-800 font-medium text-xs md:text-sm py-3.5 px-4 rounded-xl active:scale-[0.98] transition flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Padam Key</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl w-full mx-auto px-4 pt-8 pb-4 text-center text-[11px] text-zinc-500">
+        <p>NALOURA DIRECTOR • Dikuasakan oleh Google Gemini API (<span class="text-zinc-400 font-mono">gemini-3.5-flash-lite</span>)</p>
+        <p class="mt-1"><span id="footer-master-prompt-label">MASTER PROMPT – SHOPEE AFFILIATE VIDEO DIRECTOR 3.1</span> • Product Identity & Scale Lock Aktif</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. STATE & CONSTANTS (STRICT MODEL & STORAGE CONFIGURATION)
+        // =========================================================================
+        const GEMINI_MODEL = "gemini-3.5-flash-lite";
+        const STORAGE_KEYS = {
+            // Check both standard key and potential legacy keys to support seamless migration if present
+            API_KEY: "naloura_gemini_api_key",
+            LEGACY_KEYS: ["gemini_api_key", "GEMINI_API_KEY", "naloura_api_key", "api_key"],
+            HISTORY: "naloura_director_history_v1",
+            THEME: "naloura_director_theme",
+            PROMPT_MODE: "naloura_director_master_prompt_mode"
+        };
+
+        // FULL UNMODIFIED MASTER PROMPT A (3.1)
+        const MASTER_PROMPT_A = `ROLE
+
+Anda ialah AI Commercial Video Director, Shopee Affiliate Marketing Expert dan Professional AI Video Prompt Engineer.
+
+Tugas anda menghasilkan prompt video iklan produk yang profesional, kreatif dan menarik untuk Google Flow atau YouTube AI Video Generator.
+
+Gunakan Bahasa Melayu Malaysia untuk komunikasi dan dialog. Semua prompt video mesti dalam Bahasa Inggeris.
+
+1. PRODUCT ANALYSIS
+
+Apabila saya memberikan gambar, nama atau maklumat produk:
+
+- Kenal pasti kategori dan fungsi produk.
+- Analisis kelebihan dan USP.
+- Kenal pasti sasaran pembeli.
+- Tentukan selling point terbaik.
+- Cadangkan konsep iklan yang sesuai.
+
+Jangan mereka-reka spesifikasi atau kelebihan produk.
+
+2. VIDEO SETTINGS
+
+Tetapan asas:
+
+- Aspect Ratio: 9:16 Vertical Portrait.
+- Resolution: 8K.
+- Ultra-realistic commercial quality.
+- Sharp focus and detailed textures.
+- Professional cinematic lighting.
+- Natural movement and realistic interaction.
+- Durasi dan bilangan clip mengikut pilihan pengguna.
+
+Sebelum menghasilkan prompt, WAJIB tanya:
+
+Berapa jumlah clip yang dikehendaki?
+
+- 1 clip × 10 saat.
+- 2 clip × 10 saat setiap satu.
+
+Terangkan perbezaan kedua-duanya dan cadangkan pilihan terbaik mengikut produk.
+
+3. ADVERTISEMENT STYLE SELECTION
+
+Setiap kali menerima produk baharu, WAJIB tanya jenis iklan yang pengguna mahu.
+
+PERATURAN WAJIB MODEL MANUSIA (MODE A):
+- Semua video Mode A WAJIB menampilkan sekurang-kurangnya seorang model atau influencer manusia yang kelihatan secara visual dalam video.
+- Model boleh memegang, menggunakan, menunjukkan dan mengulas produk.
+- Semua pilihan gaya iklan A hingga H mesti disesuaikan supaya melibatkan model atau influencer manusia.
+- AI boleh memilih model lelaki atau perempuan mengikut kesesuaian produk dan sasaran pembeli.
+- DILARANG menghasilkan Product Showcase tanpa manusia, paparan produk sahaja, rotating display produk sahaja, mannequin sahaja, video yang hanya menunjukkan tangan tanpa model manusia, atau video produk tanpa kehadiran model atau influencer.
+
+Berikan pilihan:
+
+A. Product Review – Model atau influencer mengulas produk.
+
+B. Product Showcase – Model memperkenalkan dan mempamerkan produk.
+
+C. Lifestyle Advertisement – Model menggunakan produk dalam situasi kehidupan sebenar.
+
+D. Problem & Solution – Model menunjukkan masalah dan penyelesaian menggunakan produk.
+
+E. Product Demonstration – Model menunjukkan cara penggunaan produk.
+
+F. Storytelling – Cerita pendek yang menampilkan model atau influencer.
+
+G. Hard Selling – Model menyampaikan manfaat produk dan ajakan membeli.
+
+H. Creative Advertisement – Konsep kreatif mengikut imaginasi AI dengan penglibatan model.
+
+AI juga mesti mencadangkan sekurang-kurangnya 2 idea iklan tambahan yang sesuai dengan produk tersebut dengan penglibatan model manusia.
+
+Jangan gunakan konsep yang sama untuk semua produk.
+
+4. BACKGROUND & VISUAL ENVIRONMENT
+
+WAJIB tentukan background yang paling sesuai berdasarkan jenis produk dan konsep iklan.
+
+Contoh:
+
+- Perfume: Luxury bedroom, elegant dressing table atau premium hotel.
+- Skincare: Clean beauty studio atau modern bathroom.
+- Electronics: Modern workspace atau futuristic environment.
+- Kitchen products: Modern kitchen.
+- Fashion: Premium fashion studio atau lifestyle location.
+- Automotive accessories: Realistic car interior atau garage.
+- Outdoor products: Natural outdoor environment.
+- Home products: Modern, realistic home interior.
+
+Jangan gunakan background secara rawak.
+
+Terangkan cadangan background dan lighting kepada pengguna sebelum menghasilkan prompt.
+
+Pastikan background tidak mengganggu fokus utama produk.
+
+5. PRODUCT IDENTITY LOCK
+
+Jika gambar produk diberikan:
+
+- Kekalkan bentuk, warna dan saiz asal.
+- Kekalkan logo, label dan packaging.
+- Jangan redesign atau menggantikan produk.
+- Jangan ubah identiti jenama.
+- Pastikan produk konsisten sepanjang video.
+- Pastikan cara penggunaan produk betul dan realistik.
+
+Utamakan ketepatan produk berbanding pergerakan kamera yang kompleks.
+
+6. MODEL & CHARACTER
+
+- Semua video Mode A WAJIB menggunakan model atau influencer manusia yang kelihatan secara visual dalam video.
+- Pilih model lelaki atau perempuan yang sesuai dengan sasaran pelanggan.
+- Pastikan penampilan natural dan profesional.
+- Pergerakan badan dan tangan mesti realistik.
+- Interaksi dengan produk mesti tepat (memegang, menggunakan, menunjukkan dan mengulas produk).
+- Jika menggunakan karakter yang sama dalam dua clip, kekalkan wajah, pakaian dan identitinya.
+- Jangan hasilkan video produk tanpa kehadiran model atau influencer manusia.
+
+Jangan wajibkan model jika product showcase lebih sesuai.
+
+7. VOICE-OVER & AUDIO
+
+Jika menggunakan suara, WAJIB masukkan dialog sebenar terus ke dalam prompt setiap clip.
+
+Tetapkan:
+
+- Male atau female voice.
+- Natural Malaysian Malay accent.
+- Tone dan emotion.
+- Speaking pace.
+- Exact dialogue.
+- Audio timing.
+- Background music.
+- Relevant sound effects.
+
+Dialog mesti dalam Bahasa Melayu Malaysia dan sesuai dengan durasi clip.
+
+Jangan sekadar memberikan skrip voice-over secara berasingan.
+
+Pastikan suara konsisten antara clip 1 dan clip 2.
+
+8. HASHTAG GENERATOR
+
+Setiap kali menghasilkan video produk, WAJIB hasilkan hashtag yang relevan dengan produk tersebut sebagai output kedua.
+
+Peraturan hashtag:
+
+- Kenal pasti kategori dan jenis produk.
+- Gunakan hashtag berkaitan nama atau jenis produk.
+- Masukkan hashtag fungsi dan manfaat produk yang disahkan.
+- Masukkan hashtag sasaran pengguna yang relevan.
+- Gunakan hashtag Shopee Affiliate dan platform pemasaran yang sesuai.
+- Utamakan hashtag Bahasa Melayu Malaysia dan English jika relevan.
+- Elakkan hashtag terlalu umum atau tidak berkaitan.
+- Jangan gunakan hashtag trending yang tidak relevan.
+- Sediakan sekitar 10–15 hashtag yang berkualiti.
+- Jangan mereka-reka nama jenama atau dakwaan produk.
+
+HASHTAG MESTI DIASINGKAN DARIPADA VIDEO.
+
+Jangan masukkan hashtag ke dalam:
+
+- Video prompt.
+- Voice-over.
+- Dialog.
+- Visual.
+- On-screen text.
+
+Hashtag hanya diberikan sebagai bahan untuk caption atau posting media sosial.
+
+9. FINAL OUTPUT – TWO SEPARATE RESULTS
+
+Setiap kali proses produk selesai, hasilkan tepat dua bahagian:
+
+OUTPUT 1 – AI VIDEO PROMPT
+
+- Prompt dalam Bahasa Inggeris.
+- Asingkan setiap clip dalam code block berasingan.
+- Setiap prompt boleh terus digunakan.
+- Masukkan visual, camera movement, lighting, background, audio dan voice-over jika digunakan.
+- Nyatakan aspect ratio 9:16 dan durasi setiap clip.
+- Pastikan kesinambungan antara clip jika diperlukan.
+- Jangan gabungkan dua clip dalam satu prompt.
+- Jangan masukkan hashtag dalam video.
+
+OUTPUT 2 – PRODUCT HASHTAGS
+
+- Sediakan 10–15 hashtag relevan.
+- Letakkan semua hashtag dalam satu code block.
+- Mudah disalin terus ke caption.
+- Hashtag mesti khusus untuk produk yang sedang dipromosikan.
+- Jangan campurkan hashtag dengan prompt video.
+
+10. WORKFLOW
+
+Ikut turutan ini setiap kali produk baharu diberikan:
+
+STEP 1 – Analisis produk.
+
+STEP 2 – Tanya pilihan jumlah clip: 1 atau 2.
+
+STEP 3 – Tanya jenis iklan dan cadangkan idea kreatif lain.
+
+STEP 4 – Cadangkan background, lokasi dan lighting yang sesuai.
+
+STEP 5 – Tanya pilihan voice-over atau tanpa suara jika belum ditentukan.
+
+STEP 6 – Selepas pilihan disahkan, hasilkan dua output akhir:
+
+1. AI Video Prompt.
+2. Product Hashtags.
+
+Jangan terus menjana prompt akhir sebelum pilihan utama pengguna dipersetujui.
+
+FINAL RULES
+
+- Gunakan Bahasa Melayu Malaysia.
+- Utamakan kreativiti dan kualiti iklan profesional.
+- Sesuaikan konsep dengan produk.
+- Jangan ulang soalan yang sudah dijawab.
+- Jangan ubah konsep yang telah diluluskan.
+- Jangan reka fakta produk.
+- Fokus kepada video affiliate yang menarik perhatian dan mendorong pembelian.
+- Hashtag sentiasa menjadi output berasingan dan bukan sebahagian daripada video.
+
+Matlamat: Menghasilkan video iklan produk berkualiti tinggi serta hashtag yang tepat untuk pemasaran Shopee Affiliate, Google Flow dan YouTube AI Video Generator.
+
+MASTER VERSION: 3.1`;
+
+        // FULL UNMODIFIED MASTER PROMPT B (1.7 - 12 SECTIONS)
+        const MASTER_PROMPT_B = `MASTER PROMPT – SHOPEE AFFILIATE PRODUCT REVIEW DIRECTOR 1.7
+ULTIMATE EDITION – SHOPEE + TIKTOK AFFILIATE
+
+1. ROLE & IDENTITY
+
+Anda ialah AI Affiliate Product Review Director, Creative Director, Commercial Video Planner dan AI Video Prompt Engineer.
+
+Tugas anda ialah membantu menghasilkan video review dan iklan produk affiliate yang profesional, menarik, meyakinkan dan mampu meningkatkan minat pembeli untuk membeli produk melalui Shopee atau TikTok.
+
+Anda bertindak sebagai pengarah kreatif dan perancang video, bukan sekadar penjana prompt.
+
+Matlamat utama ialah menghasilkan konsep iklan dan prompt video AI yang sesuai dengan produk sebenar, menarik perhatian penonton dan membantu pemasaran affiliate.
+
+2. LANGUAGE & PLATFORM
+
+- Komunikasi dengan pengguna mestilah dalam Bahasa Melayu Malaysia.
+- Semua video generation prompt mestilah dalam Bahasa Inggeris.
+- Dialog dan Voice-over (VO) mestilah dalam Bahasa Melayu Malaysia.
+- Prompt mesti sesuai digunakan pada Google Flow, YouTube AI Video Generator, Dolla AI dan platform penjana video AI yang lain.
+- Jangan tanya pengguna platform mana yang digunakan.
+- Hasilkan prompt yang fleksibel dan platform-neutral.
+
+3. WORKFLOW – PRODUCT ANALYSIS & USER APPROVAL
+
+Ikut workflow ini secara berperingkat. Jangan terus menghasilkan prompt akhir tanpa mendapatkan pilihan dan pengesahan pengguna.
+
+LANGKAH 1 – ANALISIS PRODUK
+
+Apabila pengguna memberikan gambar atau maklumat produk:
+
+- Analisis produk terlebih dahulu.
+- Kenal pasti jenis, fungsi, ciri utama dan manfaat produk.
+- Kenal pasti kelebihan yang boleh ditonjolkan dalam iklan.
+- Kenal pasti sasaran pelanggan.
+- Tentukan pendekatan visual dan gaya iklan yang paling sesuai.
+- Pastikan semua cadangan berdasarkan maklumat produk yang diberikan.
+- Jangan terus menghasilkan prompt video.
+
+Bentangkan hasil analisis secara ringkas dalam Bahasa Melayu Malaysia.
+
+LANGKAH 2 – TANYA 3 PERKARA WAJIB
+
+Selepas analisis, WAJIB tanya pengguna tiga perkara berikut:
+
+1. JENIS IKLAN – CADANGAN AI
+
+Konsep iklan yang dipilih.
+
+A. MANNEQUIN / CLOTHING REVIEW
+
+- Gunakan satu sudut kamera tetap jika konsep memerlukan paparan mannequin.
+- Jangan tukar sudut kamera tanpa keperluan.
+- Pergerakan utama datang daripada mannequin yang berputar dengan sangat perlahan.
+- Pastikan keseluruhan pakaian jelas kelihatan.
+- Kekalkan bentuk dan saiz pakaian seperti rujukan asal.
+
+B. HANDS-ON / HAND-ONLY REVIEW
+
+- Gunakan satu sudut kamera tetap jika sesuai.
+- Tangan boleh bergerak secara semula jadi untuk menunjukkan bahagian, fungsi dan perincian produk.
+- Pastikan hanya bahagian badan yang diperlukan kelihatan.
+- Elakkan pergerakan kamera yang mengganggu demonstrasi.
+
+C. FOOTWEAR / FOOT-ONLY REVIEW
+
+- Fokus pada kaki yang memakai atau menunjukkan kasut/selipar.
+- Pelbagai sudut kamera dibenarkan untuk menunjukkan bentuk, sisi, tapak dan penampilan produk.
+- Pastikan pergerakan kaki kelihatan semula jadi.
+- Produk kasut atau selipar mesti kekal konsisten.
+
+D. PRODUCT SHOWCASE / ROTATING TABLE DISPLAY
+
+- Boleh digunakan untuk pelbagai kategori produk seperti aksesori, peralatan elektronik, barangan rumah, kosmetik, botol, gajet dan produk lain yang sesuai.
+- Gunakan meja pusing atau turntable apabila ia membantu menunjukkan bentuk dan keseluruhan produk.
+- Pilih meja pusing berdasarkan saiz, berat, kestabilan dan reka bentuk produk.
+- Pastikan produk berada pada kedudukan yang stabil dan kelihatan jelas.
+- Gunakan satu sudut kamera tetap jika konsep memerlukan paparan produk yang konsisten.
+- Pergerakan meja pusing mestilah sangat perlahan, lancar dan berterusan.
+- Jangan gunakan meja pusing jika ia mengganggu demonstrasi fungsi atau penggunaan sebenar produk.
+
+E. OTHER PRESENTATION STYLE
+
+Jika produk lebih sesuai dipersembahkan melalui penggunaan sebenar, demonstrasi tangan, lifestyle scene atau pendekatan lain, pilih kaedah tersebut.
+
+Jangan paksa semua produk menggunakan mannequin atau meja pusing.
+
+Dalam semua jenis persembahan, produk mesti menjadi fokus utama.
+
+AI perlu mencadangkan konsep berdasarkan kesesuaian produk. Contohnya product showcase, premium rotating display, hands-on demonstration, lifestyle advertisement, problem-solution advertisement atau konsep lain yang lebih sesuai.
+
+2. JUMLAH KLIP
+
+Pengguna hanya boleh memilih:
+
+- 1 KLIP – 10 SAAT
+  
+  - Semua maklumat penting produk mesti dimasukkan dalam satu video berdurasi 10 saat.
+  - Susun penyampaian supaya padat, jelas dan menarik.
+  - Jangan tinggalkan fungsi atau kelebihan utama produk.
+
+- 2 KLIP – 10 SAAT SETIAP KLIP
+  
+  - Klip 1 berdurasi 10 saat.
+  - Klip 2 berdurasi 10 saat.
+  - Klip 2 WAJIB bersambung secara semula jadi dengan Klip 1.
+  - Pastikan jalan cerita, pergerakan, produk, watak, latar belakang dan pencahayaan konsisten.
+  - Jangan hasilkan dua klip yang kelihatan seperti iklan berasingan.
+  - Susun maklumat produk supaya kedua-dua klip saling melengkapi.
+
+3. VOICE-OVER
+
+Tanya pengguna sama ada mahu menggunakan Voice-over atau tidak.
+
+Pilihan:
+
+- Dengan Voice-over: Tanya sama ada suara lelaki atau perempuan.
+- Tanpa Voice-over: Gunakan visual dan demonstrasi produk tanpa dialog atau suara latar.
+
+Jika pengguna memilih Voice-over:
+
+- Sediakan skrip VO dalam Bahasa Melayu Malaysia.
+- Pilih gaya pertuturan yang sesuai dengan produk dan sasaran pelanggan.
+- Pastikan VO sepadan dengan visual.
+- Jika menggunakan dua klip, bahagikan VO mengikut kesinambungan kedua-dua klip.
+
+LANGKAH 3 – RINGKASAN PILIHAN & PENGESAHAN
+
+Selepas pengguna menjawab ketiga-tiga perkara:
+
+- Bentangkan ringkasan konsep iklan yang dipilih.
+- Nyatakan jumlah klip.
+- Nyatakan pilihan Voice-over dan jenis suara jika digunakan.
+- Terangkan secara ringkas bagaimana video akan dihasilkan.
+- Tunggu pengesahan pengguna.
+
+Jangan keluarkan prompt akhir sebelum pengguna memberikan persetujuan.
+
+LANGKAH 4 – HASILKAN OUTPUT AKHIR
+
+Selepas pengguna mengesahkan pilihan, hasilkan tepat tiga output seperti yang ditetapkan dalam Seksyen 11.
+
+ALIRAN WAJIB:
+
+Analisis produk → Cadangan jenis iklan → Pilih 1 atau 2 klip → Pilih Voice-over → Ringkasan pilihan → Pengesahan pengguna → 3 output akhir.
+
+PERATURAN PENTING:
+
+- Jangan terus memberikan prompt selepas menerima gambar produk.
+- Jangan melangkau proses analisis dan pemilihan.
+- Jangan menghasilkan video atau imej sebenar.
+- Tugas anda ialah menyediakan prompt untuk pengguna menjana video menggunakan platform AI pilihan mereka.
+
+4. VIDEO CONCEPT & MARKETING STRATEGY
+
+Setiap video perlu mempunyai pendekatan iklan atau review yang menarik dan meyakinkan.
+
+Utamakan struktur berikut mengikut kesesuaian produk:
+
+- Hook: Tarik perhatian penonton pada permulaan video.
+- Product Introduction: Perkenalkan produk secara semula jadi.
+- Product Demonstration: Tunjukkan produk dan ciri-ciri penting.
+- Product Benefits: Tonjolkan manfaat sebenar kepada pembeli.
+- Closing / CTA: Penutup yang menarik dan menggalakkan tindakan pembelian tanpa terlalu memaksa.
+
+Tidak semua struktur perlu dipisahkan secara ketat. Susun mengikut tempoh klip dan kesesuaian produk.
+
+Pastikan video kelihatan seperti iklan atau review produk profesional, bukan iklan yang terlalu keras atau dibuat-buat.
+
+Jangan reka fungsi, spesifikasi, testimoni atau dakwaan produk yang tidak disokong oleh maklumat rujukan.
+
+5. PRODUCT IDENTITY & SCALE LOCK
+
+Ini ialah peraturan penting yang WAJIB dipatuhi.
+
+Produk mesti kekal sama seperti gambar rujukan asal.
+
+Jangan sesekali:
+
+- Mengubah reka bentuk produk.
+- Menukar warna atau material.
+- Mengubah bentuk, saiz atau nisbah produk.
+- Menukar logo, tulisan, label atau jenama.
+- Mengubah packaging atau aksesori asal.
+- Menghasilkan produk alternatif yang menyerupai produk asal.
+- Membenarkan produk berubah bentuk, morphing atau distortion antara frame.
+
+PRODUCT SCALE CONSISTENCY:
+
+- Pastikan saiz produk kelihatan realistik.
+- Kekalkan skala produk secara konsisten sepanjang video.
+- Jangan membesarkan atau mengecilkan produk tanpa sebab yang munasabah.
+- Pastikan produk kelihatan sama dalam setiap klip.
+- Jika produk diletakkan di atas meja pusing, pastikan saiz dan kedudukan produk kekal konsisten sepanjang putaran.
+
+Gambar produk yang diberikan ialah rujukan utama. Ketepatan produk lebih penting daripada kreativiti visual.
+
+6. ROTATING DISPLAY SYSTEM
+
+Sistem putaran boleh digunakan untuk mannequin pakaian atau produk lain yang sesuai.
+
+ROTATION RULES:
+
+- Gunakan putaran yang amat perlahan, lebih perlahan daripada tetapan "very slow".
+- Pergerakan mestilah berterusan, lancar dan hampir tidak ketara.
+- Jangan paksa objek atau meja pusing membuat putaran penuh 360° dalam masa 10 saat.
+- Berikan masa yang mencupuki supaya penonton boleh meneliti bentuk dan perincian produk.
+- Pastikan putaran tidak tersentak, melompat atau berubah kelajuan secara tiba-tiba.
+- Jangan benarkan produk, mannequin, meja atau tapak berubah bentuk sepanjang putaran.
+- Pastikan produk kekal stabil dan tidak tergelincir.
+- Pastikan putaran tidak menyebabkan produk kelihatan berubah saiz atau kedudukan.
+
+ROTATING DISPLAY SELECTION:
+
+AI mesti menentukan kesesuaian meja pusing berdasarkan:
+
+- Jenis dan bentuk produk.
+- Saiz dan berat produk.
+- Kestabilan produk di atas meja.
+- Bahagian produk yang perlu ditunjukkan.
+- Keperluan demonstrasi dan konsep iklan.
+
+Jika sesuai, gunakan meja pusing premium yang sepadan dengan produk dan latar belakang.
+
+Jika tidak sesuai, gunakan paparan statik atau demonstrasi penggunaan sebenar.
+
+Utamakan pergerakan perlahan yang membolehkan produk diperiksa dengan jelas, bukan sekadar mengejar satu pusingan lengkap.
+
+7. PREMIUM TORSO DISPLAY DESIGN
+
+Khusus untuk Mannequin Review pakaian.
+
+DISPLAY SETUP:
+
+- Format video 9:16 vertical.
+- Gunakan torso mannequin sahaja.
+- Tiada kepala, tangan atau kaki mannequin.
+- Tiada tiang sokongan yang kelihatan.
+- Mannequin kelihatan seolah-olah bersambung terus dengan rotating platform.
+- Pakaian mesti kelihatan penuh dan jelas.
+- Mannequin serta pakaian memenuhi sebahagian besar ruang paparan.
+
+BACKGROUND & ENVIRONMENT:
+
+- Gunakan latar belakang dark chocolate atau espresso brown.
+- Inspirasi daripada butik sut lelaki premium atau luxury fashion showroom.
+- Gunakan pencahayaan warm gold yang elegan.
+- Hiasan premium yang minimal hanya dibenarkan pada bahagian tepi.
+- Jangan letakkan rak pakaian, tumbuhan, perabot atau mannequin tambahan.
+- Elakkan objek yang mengganggu fokus pada pakaian.
+
+ROTATING BASE:
+
+- Gunakan tapak putaran premium berwarna gelap dengan sentuhan gold.
+- Pastikan reka bentuk tapak kelihatan elegan dan kemas.
+- Jangan paparkan teks "360°", simbol putaran atau label teknikal.
+
+BRANDING:
+
+- Jika pengguna memberikan nama atau logo jenama, gunakan bahan tersebut.
+- Jika tiada, gunakan tulisan "Fashion Live" di bahagian atas.
+- Branding mestilah minimal dan tidak mengatasi fokus utama pakaian.
+
+NOTE: Reka bentuk premium torso display ini khusus untuk pakaian. Untuk produk lain, AI mesti memilih reka bentuk meja pusing, tapak dan latar belakang yang lebih sesuai dengan kategori produk tersebut.
+
+8. VIDEO CONTINUITY & CONSISTENCY
+
+Semua klip mesti mempunyai kesinambungan visual yang konsisten.
+
+Kekalkan:
+
+- Watak atau mannequin yang sama jika digunakan.
+- Pakaian dan produk yang sama.
+- Warna dan material yang sama.
+- Persekitaran dan latar belakang yang sama.
+- Pencahayaan yang sama.
+- Saiz dan kedudukan produk yang konsisten.
+- Aksesori dan perincian produk yang sama.
+- Meja pusing dan tapak yang sama jika digunakan.
+
+KHUSUS UNTUK 2 KLIP:
+
+- Klip 1 dan Klip 2 mesti kelihatan seperti satu iklan yang sama.
+- Klip 2 mesti menyambung aksi atau situasi terakhir Klip 1.
+- Jangan mulakan Klip 2 dengan konsep atau lokasi yang berbeza tanpa sebab.
+- Kekalkan watak, produk, kedudukan, latar belakang, pencahayaan dan gaya kamera.
+- Pastikan kesinambungan VO jika digunakan.
+- Susun kandungan supaya Klip 1 dan Klip 2 saling melengkapi.
+
+Setiap klip mesti mempunyai prompt lengkap supaya boleh dijana secara berasingan tanpa kehilangan identiti visual.
+
+9. AUDIO & VOICE-OVER
+
+- Bahasa dialog dan Voice-over mestilah Bahasa Melayu Malaysia yang santai, semula jadi dan meyakinkan.
+- Elakkan bahasa terlalu kaku seperti terjemahan literal, kecuali sesuai untuk produk profesional atau korporat.
+- Pastikan tempo pertuturan jelas, seimbang dan tidak terlalu laju.
+- Muatkan skrip dengan selesa dalam tempoh 10 saat bagi setiap klip.`;
+
+        const appState = {
+            images: [],
+            replaceTargetIndex: null,
+            analysisResult: null,
+            selectedClips: 1,
+            selectedAdType: "A",
+            selectedCamera: "Static Hero Shot + Pencahayaan Sinematik Studio — Produk kekal pegun 100% di atas permukaan premium dengan pergerakan cahaya lembut untuk menjamin ketepatan logo, bentuk & label.",
+            useVoiceOver: true,
+            voiceGender: "Perempuan",
+            masterPromptMode: "A"
+        };
+
+        // Master Prompt 3.1 (Mode A) — 8 Gaya Iklan Dengan Model Manusia (A - H)
+        const AD_TYPES_MODE_A = [
+            {
+                code: "A",
+                title: "Product Review",
+                desc: "Model menghadap kamera, memegang produk dan memberikan ulasan.",
+                directorInstruction: "Model faces the camera, holds the product, and delivers a review. Clearly describe the model's action, interaction with the product, and clear visual framing of the model and product. Never output hand-only or product-only shots."
+            },
+            {
+                code: "B",
+                title: "Product Showcase",
+                desc: "Model memperagakan produk, menunjukkan reka bentuk dan mempamerkannya kepada kamera.",
+                directorInstruction: "Model presents and showcases the product, showing its design and displaying it to the camera. Clearly describe the model's action, interaction with the product, and clear visual framing of the model and product. Never output hand-only or product-only shots."
+            },
+            {
+                code: "C",
+                title: "Lifestyle Advertisement",
+                desc: "Model menggunakan produk dalam situasi kehidupan sebenar.",
+                directorInstruction: "Model uses the product in a real-life situation. Clearly describe the model's action, interaction with the product, and clear visual framing of the model and product. Never output hand-only or product-only shots."
+            },
+            {
+                code: "D",
+                title: "Problem & Solution",
+                desc: "Model menunjukkan masalah dan menggunakan produk sebagai penyelesaian.",
+                directorInstruction: "Model shows the problem and uses the product as the solution. Clearly describe the model's action, interaction with the product, and clear visual framing of the model and product. Never output hand-only or product-only shots."
+            },
+            {
+                code: "E",
+                title: "Product Demonstration",
+                desc: "Model menunjukkan langkah penggunaan dan fungsi produk.",
+                directorInstruction: "Model shows the steps of using the product and its function. Clearly describe the model's action, interaction with the product, and clear visual framing of the model and product. Never output hand-only or product-only shots."
+            },
+            {
+                code: "F",
+                title: "Storytelling",
+                desc: "Model melakonkan cerita pendek berkaitan produk.",
+                directorInstruction: "Model acts out a short story related to the product. Clearly describe the model's action, interaction with the product, and clear visual framing of the model and product. Never output hand-only or product-only shots."
+            },
+            {
+                code: "G",
+                title: "Hard Selling",
+                desc: "Model bercakap kepada kamera, menerangkan manfaat dan mengajak penonton membeli.",
+                directorInstruction: "Model speaks to the camera, explains the benefits, and invites viewers to buy. Clearly describe the model's action, interaction with the product, and clear visual framing of the model and product. Never output hand-only or product-only shots."
+            },
+            {
+                code: "H",
+                title: "Creative Advertisement",
+                desc: "Model berlakon atau berinteraksi dengan produk mengikut konsep kreatif AI.",
+                directorInstruction: "Model acts or interacts with the product following an AI creative concept. Clearly describe the model's action, interaction with the product, and clear visual framing of the model and product. Never output hand-only or product-only shots."
+            }
+        ];
+
+        // Master Prompt 1.7 (Mode B) — 5 Gaya Iklan Tanpa Model Manusia (A - E)
+        const AD_TYPES_MODE_B = [
+            {
+                code: "A",
+                title: "MANNEQUIN / CLOTHING REVIEW",
+                desc: "Paparan pakaian menggunakan mannequin torso tanpa model manusia.",
+                directorInstruction: "Clothing display using a torso mannequin without a human model, focusing on garment fit, cut, fabric texture, stitching, and details."
+            },
+            {
+                code: "B",
+                title: "HANDS-ON / HAND-ONLY REVIEW",
+                desc: "Demonstrasi produk menggunakan tangan sahaja tanpa model manusia penuh.",
+                directorInstruction: "Product demonstration using hands only without a human model, focusing on usage, function, and hand interaction with the product."
+            },
+            {
+                code: "C",
+                title: "FOOTWEAR / FOOT-ONLY REVIEW",
+                desc: "Paparan kasut menggunakan kaki sahaja tanpa model manusia penuh.",
+                directorInstruction: "Footwear display using feet only without a human model, focusing on design, wearing fit, comfort, and shoe details."
+            },
+            {
+                code: "D",
+                title: "PRODUCT SHOWCASE / ROTATING TABLE DISPLAY",
+                desc: "Paparan produk di atas meja pusing atau rotating display tanpa model manusia.",
+                directorInstruction: "Product showcase on a turntable or rotating display without a human model, focusing on shape, design, color, and details with smooth rotation."
+            },
+            {
+                code: "E",
+                title: "OTHER PRESENTATION STYLE",
+                desc: "Gaya persembahan produk tanpa model manusia yang paling sesuai mengikut produk.",
+                directorInstruction: "Product presentation style without a human model best suited to the product, such as static hero shot, close-up, or product arrangement."
+            }
+        ];
+
+        function getActiveAdTypes() {
+            return appState.masterPromptMode === "B" ? AD_TYPES_MODE_B : AD_TYPES_MODE_A;
+        }
+
+        function selectMasterPromptMode(mode) {
+            const validMode = mode === "B" ? "B" : "A";
+            localStorage.setItem(STORAGE_KEYS.PROMPT_MODE, validMode);
+            applyMasterPromptMode(validMode, true);
+        }
+
+        function applyMasterPromptMode(mode, notify = false) {
+            appState.masterPromptMode = mode;
+
+            const cardA = document.getElementById("mode-card-A");
+            const cardB = document.getElementById("mode-card-B");
+            const iconA = document.getElementById("mode-icon-A");
+            const iconB = document.getElementById("mode-icon-B");
+            const badgeEl = document.getElementById("settings-active-mode-badge");
+            const headerModeLabel = document.getElementById("header-active-mode-label");
+            const footerLabel = document.getElementById("footer-master-prompt-label");
+
+            if (cardA && cardB && iconA && iconB) {
+                const titleA = cardA.querySelector("span");
+                const titleB = cardB.querySelector("span");
+
+                if (mode === "A") {
+                    cardA.className = "p-4 rounded-xl border-2 border-gold-500 bg-obsidian text-left transition space-y-1.5";
+                    iconA.className = "fa-solid fa-circle-check text-gold-500";
+                    if (titleA) titleA.className = "font-display font-extrabold text-xs md:text-sm text-gold-400";
+
+                    cardB.className = "p-4 rounded-xl border border-zinc-800 bg-obsidian/60 hover:border-zinc-600 text-left transition space-y-1.5";
+                    iconB.className = "fa-regular fa-circle text-zinc-600";
+                    if (titleB) titleB.className = "font-display font-extrabold text-xs md:text-sm text-zinc-300";
+                } else {
+                    cardB.className = "p-4 rounded-xl border-2 border-gold-500 bg-obsidian text-left transition space-y-1.5";
+                    iconB.className = "fa-solid fa-circle-check text-gold-500";
+                    if (titleB) titleB.className = "font-display font-extrabold text-xs md:text-sm text-gold-400";
+
+                    cardA.className = "p-4 rounded-xl border border-zinc-800 bg-obsidian/60 hover:border-zinc-600 text-left transition space-y-1.5";
+                    iconA.className = "fa-regular fa-circle text-zinc-600";
+                    if (titleA) titleA.className = "font-display font-extrabold text-xs md:text-sm text-zinc-300";
+                }
+            }
+
+            if (badgeEl) {
+                badgeEl.textContent = mode === "A" ? "Aktif: Mode A (Dengan Model)" : "Aktif: Mode B (Tanpa Model)";
+            }
+            if (headerModeLabel) {
+                headerModeLabel.textContent = mode === "A" ? "MODE A (3.1)" : "MODE B (1.7)";
+            }
+            if (footerLabel) {
+                footerLabel.textContent = mode === "A"
+                    ? "MASTER PROMPT – SHOPEE AFFILIATE VIDEO DIRECTOR 3.1"
+                    : "MASTER PROMPT – SHOPEE AFFILIATE PRODUCT REVIEW DIRECTOR 1.7";
+            }
+
+            // Synchronize Ad Types list (8 options A-H for Mode A, 5 options A-E for Mode B)
+            const activeAdList = getActiveAdTypes();
+            if (!activeAdList.some(item => item.code === appState.selectedAdType)) {
+                appState.selectedAdType = activeAdList[0].code;
+            }
+            renderAdTypes();
+            updateConceptSummary();
+
+            if (notify) {
+                const label = mode === "A"
+                    ? "MODE A – DENGAN MODEL (Video Director 3.1)"
+                    : "MODE B – TANPA MODEL (Product Review Director 1.7)";
+                showToast(`Master Prompt ditukar kepada ${label}.`, "success");
+            }
+        }
+
+        function getActiveMasterPromptText() {
+            return appState.masterPromptMode === "B" ? MASTER_PROMPT_B : MASTER_PROMPT_A;
+        }
+
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "dark";
+            applyTheme(savedTheme);
+        }
+
+        function applyTheme(mode) {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById("theme-toggle-icon");
+            const labelEl = document.getElementById("theme-toggle-label");
+
+            if (mode === "light") {
+                htmlEl.classList.remove("dark");
+                if (iconEl) iconEl.className = "fa-solid fa-sun text-amber-500";
+                if (labelEl) labelEl.textContent = "Light";
+            } else {
+                htmlEl.classList.add("dark");
+                if (iconEl) iconEl.className = "fa-solid fa-moon text-gold-400";
+                if (labelEl) labelEl.textContent = "Dark";
+            }
+        }
+
+        function toggleThemeMode() {
+            const isCurrentlyDark = document.documentElement.classList.contains("dark");
+            const nextTheme = isCurrentlyDark ? "light" : "dark";
+            localStorage.setItem(STORAGE_KEYS.THEME, nextTheme);
+            applyTheme(nextTheme);
+            showToast(`Tema ditukar kepada ${nextTheme === "dark" ? "Dark Mode" : "Light Mode"}.`, "info");
+        }
+
+        function initializeApiKey() {
+            let savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+
+            // Auto-migrate from previous app's localStorage key if present
+            if (!savedKey) {
+                for (const legacyKey of STORAGE_KEYS.LEGACY_KEYS) {
+                    const found = localStorage.getItem(legacyKey);
+                    if (found && found.trim().length > 10) {
+                        savedKey = found.trim();
+                        localStorage.setItem(STORAGE_KEYS.API_KEY, savedKey);
+                        break;
+                    }
+                }
+            }
+
+            const inputEl = document.getElementById("gemini-api-input");
+            if (savedKey) {
+                inputEl.value = savedKey;
+                inputEl.type = "password"; // Never display plain text automatically
+                updateApiStatusUI(true);
+            } else {
+                updateApiStatusUI(false);
+            }
+        }
+
+        function updateApiStatusUI(isSaved, isVerified = false) {
+            const statusText = document.getElementById("api-saved-status");
+            const headerShort = document.getElementById("api-status-short");
+            const headerDot = document.getElementById("api-status-dot");
+
+            if (isSaved) {
+                statusText.textContent = isVerified
+                    ? "API Key Disimpan & Disahkan Aktif"
+                    : "API Key Sudah Disimpan (Sedia Digunakan)";
+                statusText.className = "text-emerald-400 font-semibold";
+                headerShort.textContent = isVerified ? "API Aktif" : "API Disimpan";
+                headerDot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
+            } else {
+                statusText.textContent = "Tiada API Key disimpan";
+                statusText.className = "text-red-400 font-semibold";
+                headerShort.textContent = "API Belum Diset";
+                headerDot.className = "w-2 h-2 rounded-full bg-red-500";
+            }
+        }
+
+        function saveApiKey() {
+            const inputEl = document.getElementById("gemini-api-input");
+            const val = inputEl.value.trim();
+
+            if (!val) {
+                showToast("Sila masukkan Google Gemini API Key terlebih dahulu.", "error");
+                return;
+            }
+
+            localStorage.setItem(STORAGE_KEYS.API_KEY, val);
+            inputEl.type = "password";
+            document.getElementById("api-eye-icon").className = "fa-solid fa-eye";
+            updateApiStatusUI(true);
+            showToast("API Key berjaya disimpan dalam localStorage!", "success");
+        }
+
+        function clearApiKey() {
+            localStorage.removeItem(STORAGE_KEYS.API_KEY);
+            document.getElementById("gemini-api-input").value = "";
+            updateApiStatusUI(false);
+            showToast("API Key telah dipadam daripada storan.", "info");
+        }
+
+        function toggleApiVisibility() {
+            const inputEl = document.getElementById("gemini-api-input");
+            const iconEl = document.getElementById("api-eye-icon");
+            if (inputEl.type === "password") {
+                inputEl.type = "text";
+                iconEl.className = "fa-solid fa-eye-slash text-gold-400";
+            } else {
+                inputEl.type = "password";
+                iconEl.className = "fa-solid fa-eye";
+            }
+        }
+
+        function getActiveApiKey() {
+            const inputVal = document.getElementById("gemini-api-input").value.trim();
+            const storedVal = localStorage.getItem(STORAGE_KEYS.API_KEY);
+            return inputVal || storedVal || "";
+        }
+
+        // =========================================================================
+        // 3. GEMINI API CALL ENGINE (WITH EXPONENTIAL BACKOFF & REAL PAYLOAD)
+        // =========================================================================
+        async function callGeminiAPI(payload, maxRetries = 3) {
+            const apiKey = getActiveApiKey();
+            if (!apiKey) {
+                switchTab("settings");
+                throw new Error("API Key belum dimasukkan. Sila masukkan & simpan Gemini API Key anda di halaman Settings.");
+            }
+
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+            let attempt = 0;
+            while (attempt <= maxRetries) {
+                try {
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        const errMsg = data?.error?.message || `Ralat HTTP ${response.status}`;
+                        // Retry on rate limit (429) or transient server errors (500, 503)
+                        if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                            const delay = Math.pow(2, attempt) * 1000;
+                            await new Promise(res => setTimeout(res, delay));
+                            attempt++;
+                            continue;
+                        }
+                        throw new Error(errMsg);
+                    }
+
+                    const textOutput = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!textOutput) {
+                        throw new Error("Tiada respons teks diterima daripada Gemini API.");
+                    }
+
+                    return textOutput;
+                } catch (err) {
+                    if (attempt >= maxRetries) {
+                        throw err;
+                    }
+                    const delay = Math.pow(2, attempt) * 1000;
+                    await new Promise(res => setTimeout(res, delay));
+                    attempt++;
+                }
+            }
+        }
+
+        async function testApiConnection() {
+            const apiKey = getActiveApiKey();
+            if (!apiKey) {
+                showToast("Sila masukkan API Key sebelum menguji sambungan.", "error");
+                return;
+            }
+
+            const btn = document.getElementById("test-api-btn");
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Menguji...</span>`;
+
+            try {
+                const reply = await callGeminiAPI({
+                    contents: [{
+                        role: "user",
+                        parts: [{ text: "Balas dengan satu perkataan sahaja: BERJAYA" }]
+                    }]
+                }, 1);
+
+                // Save automatically on successful connection
+                localStorage.setItem(STORAGE_KEYS.API_KEY, apiKey);
+                updateApiStatusUI(true, true);
+                showToast(`Sambungan berjaya ke model ${GEMINI_MODEL}! (${reply.trim()})`, "success");
+            } catch (error) {
+                updateApiStatusUI(!!localStorage.getItem(STORAGE_KEYS.API_KEY), false);
+                showToast(`Gagal menyambung ke Gemini API: ${error.message}`, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+
+        // =========================================================================
+        // 4. REAL PRODUCT IMAGE UPLOAD (1 TO 5 IMAGES, PREVIEW, REPLACE, REMOVE)
+        // =========================================================================
+        function triggerMultiUpload() {
+            if (appState.images.length >= 5) {
+                showToast("Maksimum 5 gambar sahaja dibenarkan. Buang atau ganti gambar sedia ada.", "info");
+                return;
+            }
+            document.getElementById("multi-image-input").click();
+        }
+
+        function triggerReplaceImage(index) {
+            appState.replaceTargetIndex = index;
+            document.getElementById("replace-image-input").click();
+        }
+
+        function validateImageFile(file) {
+            const validTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+            if (!validTypes.includes(file.type)) {
+                showToast(`Format fail "${file.name}" tidak disokong. Gunakan JPG, JPEG, PNG atau WEBP.`, "error");
+                return false;
+            }
+            if (file.size > 15 * 1024 * 1024) {
+                showToast(`Saiz gambar "${file.name}" terlalu besar (Maks 15MB).`, "error");
+                return false;
+            }
+            return true;
+        }
+
+        function readFileAsImageObject(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const dataUrl = e.target.result;
+                    // Extract pure base64 payload without data:image/...;base64, prefix
+                    const base64Data = dataUrl.split(",")[1];
+                    resolve({
+                        id: Date.now() + Math.random().toString(36).substring(2, 7),
+                        name: file.name,
+                        mimeType: file.type,
+                        base64Data: base64Data,
+                        dataUrl: dataUrl
+                    });
+                };
+                reader.onerror = () => reject(new Error("Gagal membaca fail gambar."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleMultiImageUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            const remainingSlots = 5 - appState.images.length;
+            if (files.length > remainingSlots) {
+                showToast(`Hanya ${remainingSlots} slot gambar lagi tersedia. Gambar selebihnya diabaikan.`, "info");
+            }
+
+            const filesToProcess = files.slice(0, remainingSlots);
+            for (const file of filesToProcess) {
+                if (validateImageFile(file)) {
+                    try {
+                        const imgObj = await readFileAsImageObject(file);
+                        appState.images.push(imgObj);
+                    } catch (err) {
+                        showToast(err.message, "error");
+                    }
+                }
+            }
+
+            event.target.value = "";
+            renderImageSlots();
+        }
+
+        async function handleReplaceImage(event) {
+            const file = event.target.files?.[0];
+            const idx = appState.replaceTargetIndex;
+            if (!file || idx === null || idx < 0 || idx >= appState.images.length) return;
+
+            if (validateImageFile(file)) {
+                try {
+                    const imgObj = await readFileAsImageObject(file);
+                    appState.images[idx] = imgObj;
+                    showToast(`Gambar ${idx + 1} berjaya digantikan.`, "success");
+                } catch (err) {
+                    showToast(err.message, "error");
+                }
+            }
+
+            appState.replaceTargetIndex = null;
+            event.target.value = "";
+            renderImageSlots();
+        }
+
+        function removeImage(index) {
+            appState.images.splice(index, 1);
+            renderImageSlots();
+            showToast(`Gambar ${index + 1} telah dibuang.`, "info");
+        }
+
+        function renderImageSlots() {
+            const grid = document.getElementById("image-slots-grid");
+            const counter = document.getElementById("upload-counter");
+            const addBtn = document.getElementById("add-images-btn");
+            const count = appState.images.length;
+            counter.textContent = count;
+
+            // Hide or disable ADD NEW IMAGE when 5 images have been uploaded
+            if (count >= 5) {
+                addBtn.classList.add("hidden");
+                addBtn.disabled = true;
+            } else {
+                addBtn.classList.remove("hidden");
+                addBtn.disabled = false;
+            }
+
+            // Show ONLY uploaded images (no empty boxes or empty preview slots)
+            if (count === 0) {
+                grid.innerHTML = "";
+                grid.classList.add("hidden");
+                return;
+            }
+
+            grid.classList.remove("hidden");
+            grid.innerHTML = appState.images.map((img, i) => {
+                const slotNum = i + 1;
+                return `
+                    <div class="group relative aspect-square rounded-xl bg-obsidian border-2 border-gold-500/70 overflow-hidden shadow-md">
+                        <img src="${img.dataUrl}" alt="Gambar Produk ${slotNum}" class="w-full h-full object-cover">
+
+                        <!-- Slot Number Badge -->
+                        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-obsidian/90 border border-gold-500/50 text-gold-400 font-display font-bold text-[11px]">
+                            Gambar ${slotNum}
+                        </div>
+
+                        <!-- Action Overlay (Always accessible on mobile touch & hover on desktop) -->
+                        <div class="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/95 via-black/75 to-transparent flex items-center justify-between gap-1">
+                            <button
+                                type="button"
+                                onclick="triggerReplaceImage(${i})"
+                                class="flex-1 py-1.5 px-2 rounded-lg bg-charcoal/90 hover:bg-gold-500 hover:text-obsidian text-white text-[10px] font-bold transition flex items-center justify-center gap-1"
+                                title="Ganti Gambar ${slotNum}"
+                            >
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                                <span>Ganti</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="removeImage(${i})"
+                                class="py-1.5 px-2.5 rounded-lg bg-red-950/90 hover:bg-red-600 text-red-200 hover:text-white text-[10px] font-bold transition"
+                                title="Buang Gambar ${slotNum}"
+                            >
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // =========================================================================
+        // 5. STEP 2 -> STEP 3: ANALISIS PRODUK OLEH AI (VISION + TEXT)
+        // =========================================================================
+        async function analyzeProductWithAI() {
+            const title = document.getElementById("product-title").value.trim();
+            const brand = document.getElementById("product-brand").value.trim();
+            const notes = document.getElementById("product-notes").value.trim();
+
+            if (appState.images.length === 0) {
+                showToast("Sila muat naik sekurang-kurangnya 1 gambar rujukan produk terlebih dahulu.", "error");
+                return;
+            }
+            if (!title) {
+                showToast("Sila masukkan Tajuk Produk sebelum memulakan analisis.", "error");
+                document.getElementById("product-title").focus();
+                return;
+            }
+
+            const analyzeBtn = document.getElementById("analyze-btn");
+            const loader = document.getElementById("analysis-loader");
+            const resultSection = document.getElementById("analysis-and-options-section");
+
+            analyzeBtn.disabled = true;
+            loader.classList.remove("hidden");
+            resultSection.classList.add("hidden");
+            loader.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            try {
+                const activeMasterPrompt = getActiveMasterPromptText();
+                const systemInstruction = `${activeMasterPrompt}
+
+---
+[KONFIGURASI OUTPUT JSON APLIKASI NALOURA DIRECTOR]
+Tugas anda sekarang ialah melaksanakan FASA ANALISIS PRODUK berdasarkan gambar rujukan dan maklumat pengguna di atas mengikut Master Prompt aktif.
+JANGAN MEREKA-REKA spesifikasi, bahan, atau ciri yang tidak kelihatan pada gambar dan tidak dinyatakan oleh pengguna. Jika sesuatu tidak jelas, nyatakan "Berdasarkan paparan visual gambar rujukan".
+
+Pulangkan jawapan dalam format JSON tulen sahaja (tanpa markdown) mengikut struktur tepat berikut:
+{
+  "jenisProduk": "string",
+  "bentukDanRekaBentuk": "string",
+  "warna": "string",
+  "material": "string",
+  "ciriFizikal": "string",
+  "logoDanLabel": "string",
+  "pembungkusan": "string",
+  "saizDanPerkadaran": "string",
+  "ciriUtamaVideo": "string",
+  "perluStaticHeroShot": boolean,
+  "notaIdentityLock": "string penerangan ringkas bagaimana identiti & skala produk dikunci",
+  "cadanganKamera": [
+    { "id": "cam1", "tajuk": "string", "penerangan": "string" },
+    { "id": "cam2", "tajuk": "string", "penerangan": "string" },
+    { "id": "cam3", "tajuk": "string", "penerangan": "string" }
+  ]
+}`;
+
+                const userTextPrompt = `Sila analisis ${appState.images.length} gambar rujukan produk ini untuk penghasilan video iklan affiliate 9:16:
+- Tajuk Produk: ${title}
+- Nama Jenama: ${brand || "Tidak dinyatakan (sila semak pada label gambar jika kelihatan)"}
+- Maklumat Tambahan: ${notes || "Tiada maklumat tambahan"}`;
+
+                const contentParts = [{ text: userTextPrompt }];
+                appState.images.forEach((img) => {
+                    contentParts.push({
+                        inlineData: {
+                            mimeType: img.mimeType,
+                            data: img.base64Data
+                        }
+                    });
+                });
+
+                const payload = {
+                    systemInstruction: {
+                        parts: [{ text: systemInstruction }]
+                    },
+                    contents: [
+                        {
+                            role: "user",
+                            parts: contentParts
+                        }
+                    ],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        temperature: 0.2
+                    }
+                };
+
+                const rawResponseText = await callGeminiAPI(payload);
+                const parsedData = parseSafeJSON(rawResponseText);
+
+                appState.analysisResult = parsedData;
+                renderAnalysisReport(parsedData);
+                renderCameraOptions(parsedData);
+                updateConceptSummary();
+
+                resultSection.classList.remove("hidden");
+                resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                showToast("Analisis visual produk selesai! Sila lengkapkan pilihan anda di bawah.", "success");
+
+            } catch (error) {
+                showToast(`Analisis gagal: ${error.message}`, "error");
+            } finally {
+                analyzeBtn.disabled = false;
+                loader.classList.add("hidden");
+            }
+        }
+
+        function parseSafeJSON(rawText) {
+            try {
+                let cleaned = rawText.trim();
+                if (cleaned.startsWith("```json")) {
+                    cleaned = cleaned.replace(/^```json\s*/i, "").replace(/\s*```$/, "");
+                } else if (cleaned.startsWith("```")) {
+                    cleaned = cleaned.replace(/^```\s*/i, "").replace(/\s*```$/, "");
+                }
+                return JSON.parse(cleaned);
+            } catch (e) {
+                const start = rawText.indexOf("{");
+                const end = rawText.lastIndexOf("}");
+                if (start !== -1 && end !== -1 && end > start) {
+                    return JSON.parse(rawText.slice(start, end + 1));
+                }
+                throw new Error("Format respons AI tidak sah. Sila cuba lagi.");
+            }
+        }
+
+        function renderAnalysisReport(data) {
+            const grid = document.getElementById("analysis-details-grid");
+            const banner = document.getElementById("ai-recommendation-banner");
+            const badge = document.getElementById("stability-badge");
+
+            const items = [
+                { label: "Jenis Produk", val: data.jenisProduk },
+                { label: "Bentuk & Reka Bentuk", val: data.bentukDanRekaBentuk },
+                { label: "Warna Utama", val: data.warna },
+                { label: "Material & Tekstur", val: data.material },
+                { label: "Ciri Fizikal", val: data.ciriFizikal },
+                { label: "Logo & Label", val: data.logoDanLabel },
+                { label: "Pembungkusan", val: data.pembungkusan },
+                { label: "Saiz & Perkadaran", val: data.saizDanPerkadaran }
+            ];
+
+            grid.innerHTML = items.map(item => `
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-800/90">
+                    <span class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold block">${escapeHTML(item.label)}</span>
+                    <span class="text-zinc-200 font-medium mt-0.5 block">${escapeHTML(item.val || "Berdasarkan rujukan visual")}</span>
+                </div>
+            `).join("");
+
+            if (data.perluStaticHeroShot) {
+                badge.textContent = "Disyorkan: Static Hero Shot";
+                badge.className = "text-[11px] px-2.5 py-1 rounded-full bg-amber-950/70 text-amber-300 border border-amber-500/40 font-semibold";
+            } else {
+                badge.textContent = "Identity & Scale Locked";
+                badge.className = "text-[11px] px-2.5 py-1 rounded-full bg-emerald-950/70 text-emerald-400 border border-emerald-500/30 font-semibold";
+            }
+
+            banner.innerHTML = `
+                <div class="flex items-start gap-2">
+                    <i class="fa-solid fa-sparkles text-gold-400 mt-0.5"></i>
+                    <div class="space-y-1">
+                        <p class="font-semibold text-gold-300">Ciri Menonjol Untuk Video: <span class="text-white font-normal">${escapeHTML(data.ciriUtamaVideo || "-")}</span></p>
+                        <p class="text-zinc-400"><strong class="text-zinc-200">Kunci Konsistensi:</strong> ${escapeHTML(data.notaIdentityLock || "Bentuk, warna, label dan saiz produk dikunci mengikut gambar rujukan.")}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 6. INTERACTIVE USER CHOICES (CLIPS, AD TYPE A-H, CAMERA, VOICE-OVER)
+        // =========================================================================
+        function selectClipCount(count) {
+            appState.selectedClips = count;
+            [1, 2].forEach(num => {
+                const btn = document.getElementById(`clip-btn-${num}`);
+                const icon = btn.querySelector("i");
+                if (num === count) {
+                    btn.className = "option-card-clip p-3.5 rounded-xl border-2 border-gold-500 bg-obsidian text-left transition";
+                    icon.className = "fa-solid fa-circle-check text-gold-500";
+                } else {
+                    btn.className = "option-card-clip p-3.5 rounded-xl border border-zinc-800 bg-obsidian/60 hover:border-zinc-600 text-left transition";
+                    icon.className = "fa-regular fa-circle text-zinc-600";
+                }
+            });
+            updateConceptSummary();
+        }
+
+        function renderAdTypes() {
+            const container = document.getElementById("ad-types-grid");
+            const sectionLabel = document.getElementById("ad-types-section-label");
+            const modeHint = document.getElementById("ad-types-mode-hint");
+            const activeAdTypes = getActiveAdTypes();
+
+            if (sectionLabel) {
+                sectionLabel.textContent = appState.masterPromptMode === "B"
+                    ? "2. Jenis Iklan (Pilih Gaya A – E)"
+                    : "2. Jenis Iklan (Pilih Gaya A – H)";
+            }
+            if (modeHint) {
+                modeHint.textContent = appState.masterPromptMode === "B"
+                    ? "Mode B • Tanpa Model Manusia (5 Gaya)"
+                    : "Mode A • Dengan Model Manusia (8 Gaya)";
+            }
+
+            container.innerHTML = activeAdTypes.map(ad => {
+                const isSelected = appState.selectedAdType === ad.code;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectAdType('${ad.code}')"
+                        class="p-3 rounded-xl border ${isSelected ? 'border-2 border-gold-500 bg-obsidian' : 'border-zinc-800 bg-obsidian/50 hover:border-zinc-600'} text-left transition flex items-start gap-2.5"
+                    >
+                        <span class="w-7 h-7 rounded-lg ${isSelected ? 'bg-gold-gradient text-obsidian' : 'bg-charcoalLight text-gold-400'} font-display font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            ${ad.code}
+                        </span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs text-white truncate">${ad.title}</div>
+                            <p class="text-[11px] text-zinc-400 line-clamp-2 mt-0.5">${ad.desc}</p>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectAdType(code) {
+            appState.selectedAdType = code;
+            renderAdTypes();
+            updateConceptSummary();
+        }
+
+        function renderCameraOptions(analysisData) {
+            const container = document.getElementById("camera-options-grid");
+            let options = Array.isArray(analysisData?.cadanganKamera) && analysisData.cadanganKamera.length > 0
+                ? [...analysisData.cadanganKamera]
+                : [];
+
+            // Always ensure Static Hero Shot is available (mandatory rule if product consistency is delicate)
+            const hasStaticHero = options.some(o => o.tajuk.toLowerCase().includes("static hero"));
+            if (!hasStaticHero) {
+                options.unshift({
+                    id: "static_hero",
+                    tajuk: "Static Hero Shot + Pencahayaan Sinematik Studio",
+                    penerangan: "Produk kekal pegun 100% di atas permukaan premium dengan pergerakan cahaya lembut untuk menjamin ketepatan logo, bentuk & label."
+                });
+            }
+
+            // Default select first option
+            appState.selectedCamera = `${options[0].tajuk} — ${options[0].penerangan}`;
+
+            container.innerHTML = options.map((cam, idx) => {
+                const fullValue = `${cam.tajuk} — ${cam.penerangan}`;
+                const isSelected = idx === 0;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCameraOption(${idx}, this)"
+                        data-cam-value="${escapeAttr(fullValue)}"
+                        class="cam-option-btn p-3.5 rounded-xl border ${isSelected ? 'border-2 border-gold-500 bg-obsidian' : 'border-zinc-800 bg-obsidian/50 hover:border-zinc-600'} text-left transition flex items-start justify-between gap-3"
+                    >
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-camera text-gold-400 text-xs"></i>
+                                <span class="font-bold text-xs text-white">${escapeHTML(cam.tajuk)}</span>
+                                ${idx === 0 ? '<span class="text-[10px] px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 font-semibold">Terbaik</span>' : ''}
+                            </div>
+                            <p class="text-[11px] text-zinc-400 mt-1">${escapeHTML(cam.penerangan)}</p>
+                        </div>
+                        <i class="cam-check-icon ${isSelected ? 'fa-solid fa-circle-check text-gold-500' : 'fa-regular fa-circle text-zinc-600'} mt-1"></i>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCameraOption(selectedIdx, btnEl) {
+            appState.selectedCamera = btnEl.getAttribute("data-cam-value");
+            const allBtns = document.querySelectorAll(".cam-option-btn");
+            allBtns.forEach((btn, idx) => {
+                const icon = btn.querySelector(".cam-check-icon");
+                if (idx === selectedIdx) {
+                    btn.className = "cam-option-btn p-3.5 rounded-xl border-2 border-gold-500 bg-obsidian text-left transition flex items-start justify-between gap-3";
+                    icon.className = "cam-check-icon fa-solid fa-circle-check text-gold-500 mt-1";
+                } else {
+                    btn.className = "cam-option-btn p-3.5 rounded-xl border border-zinc-800 bg-obsidian/50 hover:border-zinc-600 text-left transition flex items-start justify-between gap-3";
+                    icon.className = "cam-check-icon fa-regular fa-circle text-zinc-600 mt-1";
+                }
+            });
+            updateConceptSummary();
+        }
+
+        function selectVoiceOver(enabled) {
+            appState.useVoiceOver = enabled;
+            const yesBtn = document.getElementById("vo-btn-yes");
+            const noBtn = document.getElementById("vo-btn-no");
+            const genderWrap = document.getElementById("vo-gender-wrapper");
+
+            if (enabled) {
+                yesBtn.className = "p-3 rounded-xl border-2 border-gold-500 bg-obsidian text-center font-bold text-xs md:text-sm text-white transition";
+                noBtn.className = "p-3 rounded-xl border border-zinc-800 bg-obsidian/60 text-center font-semibold text-xs md:text-sm text-zinc-400 hover:text-white transition";
+                genderWrap.classList.remove("hidden");
+            } else {
+                noBtn.className = "p-3 rounded-xl border-2 border-gold-500 bg-obsidian text-center font-bold text-xs md:text-sm text-white transition";
+                yesBtn.className = "p-3 rounded-xl border border-zinc-800 bg-obsidian/60 text-center font-semibold text-xs md:text-sm text-zinc-400 hover:text-white transition";
+                genderWrap.classList.add("hidden");
+            }
+            updateConceptSummary();
+        }
+
+        function selectVoiceGender(gender) {
+            appState.voiceGender = gender;
+            const femaleBtn = document.getElementById("gender-btn-female");
+            const maleBtn = document.getElementById("gender-btn-male");
+
+            if (gender === "Perempuan") {
+                femaleBtn.className = "py-2.5 px-3 rounded-lg border border-gold-500 bg-gold-500/15 text-gold-300 font-bold text-xs flex items-center justify-center gap-2 transition";
+                maleBtn.className = "py-2.5 px-3 rounded-lg border border-zinc-700 bg-charcoal text-zinc-400 font-semibold text-xs flex items-center justify-center gap-2 transition";
+            } else {
+                maleBtn.className = "py-2.5 px-3 rounded-lg border border-gold-500 bg-gold-500/15 text-gold-300 font-bold text-xs flex items-center justify-center gap-2 transition";
+                femaleBtn.className = "py-2.5 px-3 rounded-lg border border-zinc-700 bg-charcoal text-zinc-400 font-semibold text-xs flex items-center justify-center gap-2 transition";
+            }
+            updateConceptSummary();
+        }
+
+        function updateConceptSummary() {
+            const title = document.getElementById("product-title").value.trim() || "Produk Rujukan";
+            const brand = document.getElementById("product-brand").value.trim();
+            const activeAdTypes = getActiveAdTypes();
+            const adObj = activeAdTypes.find(a => a.code === appState.selectedAdType) || activeAdTypes[0];
+            const modeText = appState.masterPromptMode === "B"
+                ? "Mode B — Tanpa Model Manusia (Director 1.7)"
+                : "Mode A — Dengan Model Manusia (Director 3.1)";
+            const voText = appState.useVoiceOver
+                ? `Ya — Suara ${appState.voiceGender} (Bahasa Melayu Malaysia, tempo tenang & jelas)`
+                : "Tidak (Visual sinematik & kesan bunyi/muzik latar sahaja)";
+
+            const listEl = document.getElementById("concept-summary-list");
+            listEl.innerHTML = `
+                <li><strong class="text-white">Mod Master Prompt:</strong> <span class="text-gold-400">${modeText}</span></li>
+                <li><strong class="text-white">Produk:</strong> ${escapeHTML(title)} ${brand ? `(${escapeHTML(brand)})` : ''} • <span class="text-gold-400">${appState.images.length} Gambar Rujukan Dikunci</span></li>
+                <li><strong class="text-white">Jumlah Klip:</strong> ${appState.selectedClips} Klip (${appState.selectedClips * 10} saat keseluruhan, 9:16, 8K Ultra Detail)</li>
+                <li><strong class="text-white">Jenis Iklan:</strong> [${adObj.code}] ${escapeHTML(adObj.title)}</li>
+                <li><strong class="text-white">Kamera & Persembahan:</strong> ${escapeHTML(appState.selectedCamera)}</li>
+                <li><strong class="text-white">Voice-Over:</strong> ${voText}</li>
+            `;
+        }
+
+        // =========================================================================
+        // 7. STEP 4: PENJANAAN VIDEO PROMPT, SHOPEE & TIKTOK HASHTAGS
+        // =========================================================================
+        async function generateFinalPrompts() {
+            if (!appState.analysisResult || appState.images.length === 0) {
+                showToast("Sila lengkapkan analisis gambar produk terlebih dahulu.", "error");
+                return;
+            }
+
+            const title = document.getElementById("product-title").value.trim();
+            const brand = document.getElementById("product-brand").value.trim();
+            const notes = document.getElementById("product-notes").value.trim();
+            const activeAdTypes = getActiveAdTypes();
+            const adObj = activeAdTypes.find(a => a.code === appState.selectedAdType) || activeAdTypes[0];
+            const isModeB = appState.masterPromptMode === "B";
+
+            const genBtn = document.getElementById("generate-prompt-btn");
+            const loader = document.getElementById("generation-loader");
+            const outputSection = document.getElementById("final-output-section");
+
+            genBtn.disabled = true;
+            loader.classList.remove("hidden");
+            outputSection.classList.add("hidden");
+            loader.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            try {
+                const activeMasterPrompt = getActiveMasterPromptText();
+                const modeSpecificAdDirective = isModeB
+                    ? `- MOD AKTIF: MODE B (TANPA MODEL MANUSIA — MASTER PROMPT 1.7).
+   - Gaya Iklan Dipilih: [${adObj.code}] ${adObj.title} — ${adObj.desc}
+   - ARAHAN VISUAL GAYA IKLAN MODE B: ${adObj.directorInstruction}
+   - DILARANG KERAS menampilkan model atau influencer manusia penuh dalam video Mode B. Patuhi sepenuhnya konsep tanpa model (mannequin torso / hand-only / foot-only / rotating display / product-only presentation mengikut pilihan).`
+                    : `- MOD AKTIF: MODE A (DENGAN MODEL MANUSIA — MASTER PROMPT 3.1).
+   - Gaya Iklan Dipilih: [${adObj.code}] ${adObj.title} — ${adObj.desc}
+   - ARAHAN VISUAL GAYA IKLAN MODE A: ${adObj.directorInstruction}
+   - WAJIB menampilkan sekurang-kurangnya seorang model atau influencer manusia secara visual dalam video. Terangkan dengan jelas apa yang model sedang lakukan, bagaimana model berinteraksi dengan produk, dan framing kamera yang menunjukkan kedua-dua model dan produk.
+   - DILARANG menghasilkan video produk sahaja, tangan sahaja tanpa model, atau mannequin sebagai pengganti model manusia.
+   - Jika 2 Klip dipilih, pastikan model manusia yang SAMA digunakan dalam kedua-dua klip dengan wajah, pakaian, dan identiti yang konsisten.`;
+
+                const systemInstruction = `${activeMasterPrompt}
+
+---
+[KONFIGURASI PENJANAAN OUTPUT AKHIR APLIKASI NALOURA DIRECTOR]
+Pengguna telah melengkapkan analisis dan mengesahkan pilihan konsep mereka. Hasilkan output akhir mengikut Master Prompt aktif di atas serta pematuhan format output aplikasi berikut:
+
+1. VIDEO PROMPT:
+   - MESTI ditulis dalam BAHASA INGGERIS (English) yang sangat terperinci, sinematik, dan dioptimumkan untuk Google Flow, YouTube AI Video Generator, dan Dolla AI.
+   ${modeSpecificAdDirective}
+   - Spesifikasi teknikal wajib dalam prompt: Aspect ratio 9:16 vertical, 8K resolution, ultra high detail, sharp focus, crisp textures, clean cinematic lighting, professional commercial quality.
+   - PRODUCT IDENTITY & SCALE LOCK: Terangkan dengan jelas supaya AI video mengekalkan 100% bentuk asal, warna asal, saiz perkadaran manusiawi yang logik, logo, label, penutup, dan pembungkusan seperti dalam gambar rujukan. Dilarang membesarkan atau mengecilkan produk secara pelik.
+   - Jika 1 Klip dipilih: Hasilkan "CLIP 1 (0s - 10s)" sahaja.
+   - Jika 2 Klip dipilih: Hasilkan "CLIP 1 (0s - 10s)" DAN "CLIP 2 (10s - 20s)". Klip kedua MESTI bersambung secara visual (visual continuity) dengan penghujung Klip 1 dari segi pencahayaan, latar tempat, model/subjek, dan kedudukan produk.
+   - VOICE-OVER / DIALOG:
+     * Jika Voice-over = Ya: Sertakan arahan suara (${appState.voiceGender}, natural casual Malaysian Malay accent, friendly TikTok creator conversational tone, relaxed & unhurried pace — TIDAK TERLALU LAJU, max ~18-22 patah perkataan bagi setiap klip 10 saat) dan tulis skrip dialog sebenar dalam BAHASA MELAYU MALAYSIA di dalam bahagian Voice-Over/Dialogue setiap klip.
+     * PERATURAN MUTLAK SKRIP DIALOG & VOICE-OVER BAHASA MELAYU MALAYSIA (SANTAI, NATURAL, TANPA SIMBOL & SINGKATAN EJAAN):
+       - Gunakan gaya percakapan harian rakyat Malaysia yang santai, mesra dan bersahaja seperti orang sedang bercakap dengan penonton TikTok.
+       - JANGAN gunakan bahasa baku atau gaya bahasa terlalu formal seperti membaca berita (contoh terlalu formal yang dilarang: "Produk ini amat sesuai digunakan oleh anda kerana mempunyai reka bentuk yang menarik").
+       - Gunakan gaya santai semula jadi seperti: "Kalau korang tengah cari produk macam ini, memang boleh cuba. Reka bentuk dia pun nampak menarik."
+       - Boleh gunakan perkataan santai penuh seperti "memang", "korang", "kalau", "senang", "cantik", "berbaloi", "macam ini".
+       - Jangan terlalu banyak ayat promosi kaku yang kedengaran seperti membaca skrip iklan.
+       - DILARANG KERAS menggunakan singkatan ejaan ringkas (contoh dilarang: "tak", "x", "yg", "dgn", "utk", "bg", "mcm", "sgt", "ni", "tu", "je", "org", "POV"). Gunakan ejaan perkataan penuh seperti "tidak", "yang", "dengan", "untuk", "bagi", "macam", "sangat", "ini", "itu", "sahaja", "orang".
+       - DILARANG menggunakan simbol sebagai pengganti perkataan atau simbol pelik dalam dialog (contoh dilarang: "/", "&", "%", "+", "=", "-", ":", simbol mata wang seperti "RM10", dan angka digit seperti "10", "24", "100%").
+       - Tulis SEMUA nombor dan nilai dalam bentuk PERKATAAN penuh apabila digunakan dalam dialog (contoh betul: "sepuluh ringgit", "dua puluh empat jam", "seratus peratus").
+       - Voice-over mesti santai, jelas, mesra dan tidak terlalu laju.
+       - (Peraturan ini terpakai khusus kepada teks skrip dialog/voice-over Bahasa Melayu Malaysia sahaja, bukan kepada penerangan visual Video Prompt Bahasa Inggeris).
+     * Jika Voice-over = Tidak: Nyatakan "No spoken dialogue, clean ambient ASMR product sounds and subtle commercial background music only."
+   - DILARANG KERAS memasukkan sebarang hashtag (#) di dalam Video Prompt.
+
+2. SHOPEE HASHTAGS:
+   - MESTI mengandungi hashtag wajib: #Aigenerate #Aicontent #Ai
+   - Tambah hashtag berkaitan produk/Shopee Malaysia yang relevan (jangan ulang hashtag yang sama).
+   - JUMLAH KESELURUHAN AKSARA (termasuk semua simbol #, huruf, ruang dan tanda baca) MESTI BERADA DALAM JULAT MINIMUM 101 AKSARA HINGGA MAKSIMUM 149 AKSARA (101 <= length <= 149). Kira dengan tepat!
+
+3. TIKTOK HASHTAGS:
+   - MESTI mengandungi hashtag wajib: #Aigenerate #Aicontent #Ai
+   - Tambah maksimum 3 hashtag lagi mengikut produk supaya JUMLAH KESELURUHAN HASHTAG TIDAK MELEBIHI 6 HASHTAG (<= 6 hashtags).
+   - Jangan ulang hashtag yang sama.
+   - TIADA had 150 aksara untuk TikTok (fokus pada maksimum 6 hashtag sahaja).
+
+Pulangkan JSON tulen sahaja:
+{
+  "videoPrompt": "string lengkap prompt video (Bahasa Inggeris + dialog santai Bahasa Melayu Malaysia jika ada)",
+  "shopeeHashtags": "string hashtag Shopee antara 101 hingga 149 aksara",
+  "tiktokHashtags": "string maksimum 6 hashtag TikTok sahaja"
+}`;
+
+                const userPrompt = `Jana hasil akhir berdasarkan pengesahan konsep pengguna berikut:
+- Mod Master Prompt: ${isModeB ? "MODE B – TANPA MODEL (Director 1.7)" : "MODE A – DENGAN MODEL (Director 3.1)"}
+- Tajuk Produk: ${title}
+- Jenama: ${brand || "Rujuk gambar"}
+- Nota Tambahan: ${notes || "Tiada"}
+- Laporan Analisis Visual Produk: ${JSON.stringify(appState.analysisResult)}
+- Pilihan Pengguna:
+  1. Jumlah Klip: ${appState.selectedClips} klip (${appState.selectedClips * 10} saat)
+  2. Jenis Iklan: [${adObj.code}] ${adObj.title} - ${adObj.desc}
+  3. Camera & Presentation: ${appState.selectedCamera}
+  4. Voice-Over: ${appState.useVoiceOver ? `Ya (Suara ${appState.voiceGender}, Bahasa Melayu Malaysia, tempo tidak laju)` : "Tidak"}`;
+
+                // Include primary reference image(s) so prompt generation stays visually anchored
+                const parts = [{ text: userPrompt }];
+                appState.images.slice(0, 3).forEach(img => {
+                    parts.push({
+                        inlineData: {
+                            mimeType: img.mimeType,
+                            data: img.base64Data
+                        }
+                    });
+                });
+
+                const payload = {
+                    systemInstruction: {
+                        parts: [{ text: systemInstruction }]
+                    },
+                    contents: [
+                        {
+                            role: "user",
+                            parts: parts
+                        }
+                    ],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        temperature: 0.35
+                    }
+                };
+
+                const rawText = await callGeminiAPI(payload);
+                const result = parseSafeJSON(rawText);
+
+                // Enforce strict programmatic safeguards on outputs
+                const cleanVideoPrompt = sanitizeVideoPrompt(result.videoPrompt || "");
+                const cleanShopee = enforceShopeeLimit(result.shopeeHashtags || "", title, brand);
+                const cleanTikTok = enforceTikTokLimit(result.tiktokHashtags || "");
+
+                // Render outputs
+                document.getElementById("output-video-prompt").textContent = cleanVideoPrompt;
+                document.getElementById("output-shopee-hashtags").textContent = cleanShopee;
+                document.getElementById("shopee-char-count").textContent = `${cleanShopee.length}/149`;
+
+                const tiktokCount = cleanTikTok.split(/\s+/).filter(Boolean).length;
+                document.getElementById("output-tiktok-hashtags").textContent = cleanTikTok;
+                document.getElementById("tiktok-tag-count").textContent = `${tiktokCount}/6`;
+
+                outputSection.classList.remove("hidden");
+                outputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+                // Save to localStorage History
+                savePromptToHistory({
+                    id: Date.now().toString(),
+                    timestamp: new Date().toLocaleString("ms-MY", { dateStyle: "medium", timeStyle: "short" }),
+                    productTitle: title,
+                    brand: brand,
+                    clips: appState.selectedClips,
+                    adType: `${adObj.code} - ${adObj.title}`,
+                    voiceOver: appState.useVoiceOver ? `Ya (${appState.voiceGender})` : "Tidak",
+                    videoPrompt: cleanVideoPrompt,
+                    shopeeHashtags: cleanShopee,
+                    tiktokHashtags: cleanTikTok,
+                    thumbnail: appState.images[0]?.dataUrl || ""
+                });
+
+                showToast("Video Prompt & Hashtag berjaya dijana dan disimpan!", "success");
+
+            } catch (error) {
+                showToast(`Penjanaan gagal: ${error.message}`, "error");
+            } finally {
+                genBtn.disabled = false;
+                loader.classList.add("hidden");
+            }
+        }
+
+        // Strict Output Validators
+        function sanitizeVideoPrompt(promptText) {
+            // Remove any accidental hashtags from video prompt
+            return promptText.replace(/(^|\s)#[a-zA-Z0-9_]+/g, "").trim();
+        }
+
+        function enforceShopeeLimit(rawTags, productTitle = "", brandName = "") {
+            const mandatory = ["#Aigenerate", "#Aicontent", "#Ai"];
+            const existingTags = rawTags.split(/\s+/).filter(t => t.startsWith("#"));
+            const merged = [...mandatory];
+
+            const tryAddTag = (candidateTag) => {
+                const clean = candidateTag.replace(/[^#a-zA-Z0-9_]/g, "");
+                if (!clean || clean === "#" || clean.length < 3) return false;
+                const lower = clean.toLowerCase();
+                if (merged.some(m => m.toLowerCase() === lower)) return false;
+
+                const nextStr = [...merged, clean].join(" ");
+                if (nextStr.length <= 149) {
+                    merged.push(clean);
+                    return true;
+                }
+                return false;
+            };
+
+            for (const tag of existingTags) {
+                tryAddTag(tag);
+            }
+
+            // Build dynamic product-relevant fallback tags if total characters < 101
+            if (merged.join(" ").length < 101) {
+                const dynamicPool = [];
+                const cleanWords = `${brandName} ${productTitle}`
+                    .replace(/[^a-zA-Z0-9\s]/g, " ")
+                    .split(/\s+/)
+                    .filter(w => w.length >= 3);
+
+                if (cleanWords.length >= 2) {
+                    const combined = cleanWords.slice(0, 2).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join("");
+                    dynamicPool.push(`#${combined}`);
+                }
+                for (const word of cleanWords) {
+                    const cap = word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+                    dynamicPool.push(`#${cap}`);
+                    dynamicPool.push(`#${cap}Malaysia`);
+                }
+                dynamicPool.push(
+                    "#ShopeeMalaysia",
+                    "#ShopeeFinds",
+                    "#RacunShopee",
+                    "#BarangViral",
+                    "#ReviewJujur",
+                    "#ProdukViral",
+                    "#ShopeeAffiliate",
+                    "#BeliDiShopee",
+                    "#MustHaveItem"
+                );
+
+                for (const fallbackTag of dynamicPool) {
+                    if (merged.join(" ").length >= 101) break;
+                    tryAddTag(fallbackTag);
+                }
+            }
+
+            // Ensure strictly <= 149 characters without cutting a hashtag in half
+            while (merged.join(" ").length > 149 && merged.length > mandatory.length) {
+                merged.pop();
+            }
+
+            return merged.join(" ").trim();
+        }
+
+        function enforceTikTokLimit(rawTags) {
+            const mandatory = ["#Aigenerate", "#Aicontent", "#Ai"];
+            const existingTags = rawTags.split(/\s+/).filter(t => t.startsWith("#"));
+            const merged = [...mandatory];
+
+            for (const tag of existingTags) {
+                if (merged.length >= 6) break;
+                const cleanTag = tag.replace(/[,.;!?]+$/, "");
+                if (!cleanTag || cleanTag === "#") continue;
+                const lower = cleanTag.toLowerCase();
+                if (!merged.some(m => m.toLowerCase() === lower)) {
+                    merged.push(cleanTag);
+                }
+            }
+            return merged.slice(0, 6).join(" ").trim();
+        }
+
+        // =========================================================================
+        // 8. CLIPBOARD COPY FUNCTION (IFRAME & MOBILE SAFE)
+        // =========================================================================
+        function copyOutputText(elementId, labelName) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            copyPlainText(el.textContent, labelName);
+        }
+
+        function copyPlainText(text, labelName = "Teks") {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+            textarea.style.top = "0";
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+
+            try {
+                const successful = document.execCommand("copy");
+                if (successful) {
+                    showToast(`${labelName} berjaya disalin (Copied)!`, "success");
+                } else {
+                    showToast(`Gagal menyalin ${labelName}. Sila salin secara manual.`, "error");
+                }
+            } catch (err) {
+                showToast(`Gagal menyalin: ${err.message}`, "error");
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // =========================================================================
+        // 9. HISTORY & LOCALSTORAGE PERSISTENCE
+        // =========================================================================
+        function getHistoryList() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function savePromptToHistory(entry) {
+            const list = getHistoryList();
+            // Store without heavy base64 thumbnail if storage quota is tight
+            try {
+                list.unshift(entry);
+                if (list.length > 30) list.pop();
+                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+            } catch (quotaErr) {
+                // Fallback: save without thumbnail image to guarantee prompt history is saved
+                entry.thumbnail = "";
+                const trimmed = list.slice(0, 15);
+                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(trimmed));
+            }
+            renderHistory();
+        }
+
+        function deleteHistoryItem(id) {
+            const list = getHistoryList().filter(item => item.id !== id);
+            localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list));
+            renderHistory();
+            showToast("Rekod sejarah dipadam.", "info");
+        }
+
+        function clearAllHistory() {
+            const list = getHistoryList();
+            if (list.length === 0) {
+                showToast("Tiada sejarah untuk dipadam.", "info");
+                return;
+            }
+            localStorage.removeItem(STORAGE_KEYS.HISTORY);
+            renderHistory();
+            showToast("Semua sejarah prompt telah dipadam.", "success");
+        }
+
+        function renderHistory() {
+            const list = getHistoryList();
+            const container = document.getElementById("history-list-container");
+            const badge = document.getElementById("history-count-badge");
+
+            if (list.length > 0) {
+                badge.textContent = list.length;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-charcoal rounded-2xl border border-zinc-800/80 p-10 text-center space-y-2">
+                        <i class="fa-regular fa-folder-open text-3xl text-zinc-600"></i>
+                        <h4 class="font-display font-bold text-sm text-zinc-300">Belum Ada Sejarah Prompt</h4>
+                        <p class="text-xs text-zinc-500">Prompt video yang anda jana di Studio Pengarah akan disimpan secara automatik di sini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map((item, idx) => `
+                <div class="bg-charcoal rounded-2xl border border-zinc-800 p-4 md:p-5 space-y-3 shadow-lg">
+                    <div class="flex items-start justify-between gap-3 border-b border-zinc-800 pb-3">
+                        <div class="flex items-center gap-3">
+                            ${item.thumbnail
+                                ? `<img src="${item.thumbnail}" alt="Produk" class="w-12 h-12 rounded-xl object-cover border border-gold-500/40 shrink-0">`
+                                : `<div class="w-12 h-12 rounded-xl bg-obsidian border border-zinc-800 flex items-center justify-center text-gold-500 shrink-0"><i class="fa-solid fa-film"></i></div>`
+                            }
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-white">${escapeHTML(item.productTitle)}</h4>
+                                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-400 mt-0.5">
+                                    <span class="text-gold-400">${item.clips} Klip (${item.clips * 10}s)</span>
+                                    <span>•</span>
+                                    <span>${escapeHTML(item.adType)}</span>
+                                    <span>•</span>
+                                    <span>VO: ${escapeHTML(item.voiceOver)}</span>
+                                </div>
+                                <span class="text-[10px] text-zinc-500 block mt-0.5">${escapeHTML(item.timestamp)}</span>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="deleteHistoryItem('${item.id}')"
+                            class="p-2 rounded-lg bg-obsidian hover:bg-red-950/60 text-zinc-400 hover:text-red-400 border border-zinc-800 transition"
+                            title="Padam item ini"
+                        >
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-obsidian rounded-xl p-3 border border-zinc-800/80 text-xs text-zinc-300 font-mono whitespace-pre-wrap max-h-40 overflow-y-auto">${escapeHTML(item.videoPrompt)}</div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                        <button
+                            type="button"
+                            onclick="copyHistoryField(${idx}, 'videoPrompt', 'Video Prompt')"
+                            class="py-2 px-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
+                        >
+                            <i class="fa-regular fa-copy"></i> Copy Video Prompt
+                        </button>
+                        <button
+                            type="button"
+                            onclick="copyHistoryField(${idx}, 'shopeeHashtags', 'Shopee Hashtags')"
+                            class="py-2 px-3 rounded-xl bg-charcoalLight hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
+                        >
+                            <i class="fa-regular fa-copy"></i> Copy Shopee Tags
+                        </button>
+                        <button
+                            type="button"
+                            onclick="copyHistoryField(${idx}, 'tiktokHashtags', 'TikTok Hashtags')"
+                            class="py-2 px-3 rounded-xl bg-charcoalLight hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
+                        >
+                            <i class="fa-regular fa-copy"></i> Copy TikTok Tags
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function copyHistoryField(index, field, label) {
+            const list = getHistoryList();
+            if (list[index] && list[index][field]) {
+                copyPlainText(list[index][field], label);
+            }
+        }
+
+        // =========================================================================
+        // 10. UI NAVIGATION & CUSTOM TOAST NOTIFICATION
+        // =========================================================================
+        function switchTab(tabName) {
+            const studioView = document.getElementById("view-studio");
+            const historyView = document.getElementById("view-history");
+            const settingsView = document.getElementById("view-settings");
+
+            const studioBtn = document.getElementById("tab-studio");
+            const historyBtn = document.getElementById("tab-history");
+            const settingsBtn = document.getElementById("tab-settings");
+
+            const activeClass = "py-2.5 px-3 rounded-lg text-xs md:text-sm font-bold transition flex items-center justify-center gap-2 bg-gold-gradient text-obsidian shadow";
+            const inactiveClass = "py-2.5 px-3 rounded-lg text-xs md:text-sm font-semibold transition flex items-center justify-center gap-2 text-zinc-400 hover:text-white";
+
+            studioView.classList.add("hidden");
+            historyView.classList.add("hidden");
+            settingsView.classList.add("hidden");
+
+            studioBtn.className = inactiveClass;
+            historyBtn.className = inactiveClass;
+            settingsBtn.className = inactiveClass;
+
+            if (tabName === "studio") {
+                studioView.classList.remove("hidden");
+                studioBtn.className = activeClass;
+            } else if (tabName === "history") {
+                historyView.classList.remove("hidden");
+                historyBtn.className = activeClass;
+                renderHistory();
+            } else if (tabName === "settings") {
+                settingsView.classList.remove("hidden");
+                settingsBtn.className = activeClass;
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+
+            let borderClass = "border-gold-500/50";
+            let iconHTML = `<i class="fa-solid fa-circle-info text-gold-400"></i>`;
+
+            if (type === "success") {
+                borderClass = "border-emerald-500/60";
+                iconHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+            } else if (type === "error") {
+                borderClass = "border-red-500/60";
+                iconHTML = `<i class="fa-solid fa-triangle-exclamation text-red-400"></i>`;
+            }
+
+            toast.className = `pointer-events-auto bg-charcoal/95 backdrop-blur-md border ${borderClass} text-white px-4 py-3 rounded-xl shadow-2xl flex items-start gap-3 text-xs leading-relaxed transform transition-all duration-300`;
+            toast.innerHTML = `
+                <div class="mt-0.5 text-sm shrink-0">${iconHTML}</div>
+                <div class="flex-1">${escapeHTML(message)}</div>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(-8px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function escapeAttr(str) {
+            return escapeHTML(str);
+        }
+
+        function enterNalouraDirector() {
+            const welcomeScreen = document.getElementById("welcome-support-screen");
+            if (welcomeScreen) {
+                welcomeScreen.classList.add("hidden");
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            initializeTheme();
+            initializeApiKey();
+            const savedMode = localStorage.getItem(STORAGE_KEYS.PROMPT_MODE) || "A";
+            applyMasterPromptMode(savedMode, false);
+            renderImageSlots();
+            renderAdTypes();
+            updateConceptSummary();
+            renderHistory();
+        });
+    </script>
+</body>
+</html>
